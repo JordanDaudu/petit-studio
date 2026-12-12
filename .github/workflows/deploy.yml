@@ -1,0 +1,23 @@
+name: Publish GitHub Pages
+on:
+  workflow_call:
+permissions:
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: petit-studio-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the tested artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+          token: ${{ github.token }}
