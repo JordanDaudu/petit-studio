@@ -27,7 +27,8 @@ export function checkGradient(g: Gradient) {
   )
     throw Error('Invalid gradient settings.')
   return {
-    ...g,
+    mode: g.mode,
+    steps: g.steps,
     stops: g.stops
       .map((s) => {
         if (!Number.isFinite(s.at) || s.at < 0 || s.at > 100)

@@ -23,3 +23,5 @@ reports/
 .claude/
 *.pem
 *.key
+
+.playwright-mcp/

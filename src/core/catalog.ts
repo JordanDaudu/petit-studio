@@ -963,7 +963,7 @@ export const templates: Template[] = [
     name: 'Crop exchange',
     category: 'Trading',
     text: 'Trading crops after the harvest. Bring a little of your favorite.',
-    color: '#887733',
+    color: '#776633',
   },
   {
     name: 'Catch up at the rack',
@@ -1005,7 +1005,7 @@ export const templates: Template[] = [
     name: 'Leaf in my pocket',
     category: 'Aesthetic',
     text: 'Came home with a pocketful of leaves and absolutely no plan.',
-    color: '#887744',
+    color: '#776644',
   },
   {
     name: 'Evening ritual',

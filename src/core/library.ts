@@ -129,7 +129,13 @@ export function readLibrary(value: unknown): Library {
     version: 1,
     creations: arr(v.creations).map(readCreation),
     assets: arr(v.assets).map(readAsset),
-    favorites: arr(v.favorites, 2500).map((s) => str(s, 250)),
+    favorites: arr(v.favorites, 2500).map((s) => {
+      const key = str(s, 250)
+      if (!/^(color|gradient|symbol|template|frame):.+$/u.test(key))
+        throw Error('Invalid favorite.')
+      if (key.startsWith('color:')) return 'color:' + hex(key.slice(6))
+      return key
+    }),
     recentColors: arr(v.recentColors, 16).map((s) => hex(str(s))),
     recentSymbols: arr(v.recentSymbols, 16).map((s) => str(s)),
     copied: arr(v.copied, 16).map(readCreation),
