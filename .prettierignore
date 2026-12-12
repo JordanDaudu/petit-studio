@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+node_modules
+dist
+delivery
+reports
+research_notes
+.artifacts
+playwright-report
+test-results
+coverage
+public/brand
+THIRD_PARTY_NOTICES.md
