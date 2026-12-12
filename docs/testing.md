@@ -1,0 +1,31 @@
+# Quality assurance
+
+## Reproduce the checks
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm test:coverage
+pnpm exec playwright install chromium firefox webkit
+pnpm test:e2e
+```
+
+For visual review, run `pnpm preview --host 127.0.0.1 --port 4173` and, in another terminal, `node scripts/review.mjs`. It captures the four README screenshots, local review images, browser timings and accessibility findings. Generated test traces and review artifacts stay outside version control.
+
+## Initial release results
+
+- Formatting, ESLint, strict TypeScript, production compilation and offline-cache generation passed.
+- All 29 unit tests passed. Coverage over the domain modules was 78.67% of statements, 78.27% of branches, 71.59% of functions and 81.08% of lines. Browser execution of the image worker and IndexedDB is counted separately from unit coverage.
+- All 39 Playwright cases passed locally, covering 13 scenarios in each of Chromium, Firefox and WebKit. Scenarios include selection, undo/redo, multiple colors, budget fitting and optimization, symbols and frames, local screenshot extraction, named creations, draft restoration, template editing, backup import/export, malformed input, sharing, clipboard handling and offline reloads.
+- Native clipboard readback was checked in Chromium. Firefox and WebKit exercise the manual-copy fallback with clipboard access unavailable. The paste integration fixture supplies both plain and HTML data. Firefox on macOS uses an isolated test application-data directory.
+- Desktop and mobile layouts were checked at 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels. Layout tests and screenshots used browser viewports. Physical devices, real Safari, native install prompts, assistive technology and game clients require manual checks.
+- After correcting two template contrast issues, axe found zero violations of the selected WCAG 2 A/AA and 2.1 AA rules in all 13 audited views. The audit covered the editor in both themes, mobile light, gradient controls, palette extractor, save/share/optimization dialogs and all library/help destinations. Automated checks cover only part of accessibility.
+- A local 1440 × 1000 Chromium production navigation recorded 73 ms navigation duration and 164 ms first contentful paint. This was one unthrottled desktop run. It is not a Lighthouse score or an estimate of another player's network.
+- `pnpm audit` and the separate production dependency audit reported no known advisories at review time.
+- A fresh visit to the published site returned HTTP 200, rendered an editable caption, produced the expected game markup and registered the worker under `/petit-studio/`. [First successful hosted verification and deployment](https://github.com/JordanDaudu/petit-studio/actions/runs/49025736866)
+
+## Visual and usability refinements
+
+Reviewed desktop light/dark and mobile light/dark screens, the gradient studio, palettes, symbols, templates, creations, help, extractor and key dialogs. Dark mode now keeps a light writing surface so the intended game ink remains visible. The selected-gradient check is legible, gallery text contrast was corrected, and narrow controls reflow. The mobile copy action sits directly below the editor.
+
+The subdirectory test covers refreshes, manifest, service-worker scope and offline screenshot extraction. An initial Chrome reload missed cached module requests because of response variation. Cache lookup now uses known same-origin asset URLs independent of those headers. [Game validation procedure](manual-game-verification.md)
