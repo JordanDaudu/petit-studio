@@ -336,7 +336,16 @@ export default function App() {
       await change((l) => {
         let n = a.name,
           i = 2
-        while (l.assets.some((x) => x.kind === a.kind && x.name === n))
+        const reserved =
+          a.kind === 'gradient'
+            ? gradients
+            : a.kind === 'frame'
+              ? frames
+              : palettes
+        while (
+          reserved.some((x) => x.name === n) ||
+          l.assets.some((x) => x.kind === a.kind && x.name === n)
+        )
           n = a.name + ' ' + i++
         return { ...l, assets: [...l.assets, { ...a, name: n }] }
       })

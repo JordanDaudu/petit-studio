@@ -43,3 +43,22 @@ it('rejects invalid and oversized images', () => {
   expect(() => validateImage('image/png', 20e6)).toThrow()
   expect(() => imageDimensions(new Uint8Array(32), 'image/png')).toThrow()
 })
+it('keeps same-name custom gradients usable when merging backups twice', () => {
+  const old = emptyLibrary(),
+    next = emptyLibrary()
+  old.assets = [
+    { kind: 'gradient', name: 'Evening', gradient: defaultGradient },
+  ]
+  next.assets = [
+    {
+      kind: 'gradient',
+      name: 'Evening',
+      gradient: { ...defaultGradient, steps: 4 },
+    },
+  ]
+  next.favorites = ['gradient:Evening']
+  const both = mergeLibraries(old, next)
+  expect(both.assets.map((a) => a.name)).toEqual(['Evening', 'Evening 2'])
+  expect(both.favorites).toEqual(['gradient:Evening 2'])
+  expect(mergeLibraries(both, next)).toEqual(both)
+})

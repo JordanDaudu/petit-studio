@@ -8,7 +8,7 @@ import {
   PenLine,
 } from 'lucide-react'
 import {
-  emptyLibrary,
+  MAX_LIBRARY_BYTES,
   readLibrary,
   mergeLibraries,
   type Creation,
@@ -39,14 +39,15 @@ export function Creations({
   async function importFile(f?: File) {
     if (!f) return
     try {
-      if (f.size > 2e6) throw Error('Library files must be under 2 MB.')
+      if (f.size > MAX_LIBRARY_BYTES)
+        throw Error('Library files must be under 2 MB.')
       ask(readLibrary(JSON.parse(await f.text())))
     } catch (e) {
       notice('Import failed. ' + (e as Error).message)
     }
   }
   function exportFile() {
-    const blob = new Blob([JSON.stringify(lib, null, 2)], {
+    const blob = new Blob([JSON.stringify(lib)], {
       type: 'application/json',
     })
     const url = URL.createObjectURL(blob),
@@ -245,11 +246,7 @@ export function Creations({
             <button
               className="primary"
               onClick={async () => {
-                if (
-                  await change((l) =>
-                    mergeLibraries(l ?? emptyLibrary(), incoming),
-                  )
-                ) {
+                if (await change((l) => mergeLibraries(l, incoming))) {
                   ask(null)
                   notice('Library imported.')
                 }

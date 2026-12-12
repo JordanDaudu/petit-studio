@@ -153,21 +153,42 @@ export function mergeLibraries(current: Library, incoming: Library): Library {
           x.id !== c.id &&
           x.name === c.name &&
           x.updated === c.updated &&
-          JSON.stringify(x.doc) === JSON.stringify(c.doc),
+          JSON.stringify(x.doc) === JSON.stringify(c.doc) &&
+          JSON.stringify(x.gradient) === JSON.stringify(c.gradient),
       )
     )
       creations.push({ ...c, id: crypto.randomUUID() })
   }
   const assets = [...current.assets]
-  for (const a of incoming.assets) {
-    if (!assets.some((x) => JSON.stringify(x) === JSON.stringify(a)))
-      assets.push(a)
+  const incomingFavorites = new Set(incoming.favorites)
+  for (const asset of incoming.assets) {
+    let name = asset.name,
+      suffix = 2
+    for (;;) {
+      const existing = assets.find(
+        (a) => a.kind === asset.kind && a.name === name,
+      )
+      const candidate = { ...asset, name }
+      if (!existing) {
+        assets.push(candidate)
+        break
+      }
+      if (
+        JSON.stringify(readAsset(existing)) ===
+        JSON.stringify(readAsset(candidate))
+      )
+        break
+      name = asset.name.slice(0, 130) + ' ' + suffix++
+    }
+    const key = asset.kind + ':' + asset.name
+    if (name !== asset.name && incomingFavorites.delete(key))
+      incomingFavorites.add(asset.kind + ':' + name)
   }
   return readLibrary({
     version: 1,
     creations,
     assets,
-    favorites: [...new Set([...current.favorites, ...incoming.favorites])],
+    favorites: [...new Set([...current.favorites, ...incomingFavorites])],
     recentColors: [
       ...new Set([...current.recentColors, ...incoming.recentColors]),
     ].slice(0, 16),
@@ -182,6 +203,7 @@ export function mergeLibraries(current: Library, incoming: Library): Library {
     ].slice(0, 16),
   })
 }
+export const MAX_LIBRARY_BYTES = 2_000_000
 export const recent = <T>(items: T[], item: T) =>
   [item, ...items.filter((x) => x !== item)].slice(0, 12)
 let database: Promise<IDBDatabase> | undefined
@@ -210,6 +232,10 @@ export async function updateLibrary(
         next = r.result === undefined ? emptyLibrary() : readLibrary(r.result)
         if (change) {
           next = readLibrary(change(next))
+          if (new Blob([JSON.stringify(next)]).size > MAX_LIBRARY_BYTES)
+            throw Error(
+              'Library is full. Export a backup and remove old creations.',
+            )
           store.put(next, 'current')
         }
       } catch (e) {
