@@ -1,3 +1,4 @@
+import type { ColorTarget } from '../core/color-target'
 import { useState } from 'react'
 import {
   Pipette,
@@ -48,11 +49,12 @@ export function Colors({
   full = false,
 }: {
   editor: Editor
-  apply: (c: string) => void
+  apply: (c: string, target: ColorTarget) => void
   extract: () => void
   full?: boolean
 } & LibraryProps) {
   const [selected, setSelected] = useState('#775599'),
+    [target, setTarget] = useState<ColorTarget>('Word or selection'),
     [name, setName] = useState(''),
     [colors, setColors] = useState<string[]>([]),
     [from, setFrom] = useState('Default'),
@@ -73,7 +75,7 @@ export function Colors({
   }
   function use(c: string) {
     setSelected(c)
-    apply(c)
+    apply(c, target)
   }
   function swatches(items: string[]) {
     return (
@@ -101,6 +103,26 @@ export function Colors({
           <ImagePlus size={16} />
           Extract from image
         </button>
+      </div>
+      <div className="ink-target">
+        <label className="inline-label">
+          Color target
+          <select
+            value={target}
+            onChange={(e) => setTarget(e.target.value as ColorTarget)}
+          >
+            <option>Word or selection</option>
+            <option>Next text</option>
+            <option>Whole caption</option>
+          </select>
+        </label>
+        <p className="hint">
+          {target === 'Word or selection'
+            ? 'Click a word or select text, then pick a color.'
+            : target === 'Next text'
+              ? 'Pick a color and continue typing at the cursor.'
+              : 'The color will apply to every word.'}
+        </p>
       </div>
       <div className="color-form">
         <input

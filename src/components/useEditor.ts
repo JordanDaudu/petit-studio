@@ -1,3 +1,4 @@
+import { wordRange, type ColorTarget } from '../core/color-target'
 import { useEffect, useRef } from 'react'
 import { Schema, Fragment, type Node as PMNode } from 'prosemirror-model'
 import { EditorState, TextSelection, Plugin } from 'prosemirror-state'
@@ -161,6 +162,36 @@ export function useEditor(
     load: (r: Caption) => {
       const v = editor.current!
       replace(1, v.state.doc.content.size - 1, r)
+    },
+    applyInk: (color: string, target: ColorTarget) => {
+      const v = editor.current!,
+        mark = schema.marks.ink.create({ color })
+      const tr = closeHistory(v.state.tr)
+      let [from, to] = bounds(false)
+      if (target === 'Whole caption') {
+        from = 1
+        to = v.state.doc.content.size - 1
+      } else if (target === 'Next text') from = to
+      else if (from === to) {
+        const range = wordRange(v.state.doc.textContent, from - 1)
+        if (range) {
+          from = range[0] + 1
+          to = range[1] + 1
+        }
+      }
+      if (from === to) {
+        tr.setSelection(TextSelection.create(tr.doc, to))
+        tr.addStoredMark(mark)
+        v.dispatch(tr)
+        return 'Next text will use this color.'
+      }
+      tr.addMark(from, to, mark)
+      v.dispatch(tr)
+      return target === 'Whole caption'
+        ? 'Caption colored.'
+        : v.state.selection.empty
+          ? 'Word colored.'
+          : 'Selected text colored.'
     },
     color: (c: string | null) => {
       const [f, t] = bounds()

@@ -64,6 +64,7 @@ test('gradient controls and optimizer preserve text and obey budget', async ({
 }) => {
   const text = 'A garden beneath the starlight'
   await textbox(page).fill(text)
+  await button(page, 'Gradients').click()
   await button(page, 'Peach glow').click()
   await button(page, 'Customize').click()
   await button(page, 'Add stop').click()
@@ -84,14 +85,13 @@ test('cursor insertion, favorite symbols and frames', async ({ page }) => {
   const e = textbox(page)
   await e.fill('AB')
   await e.press('ArrowLeft')
-  await page
-    .locator('.tool-tabs')
-    .getByRole('button', { name: 'Symbols' })
-    .click()
-  const s = page.locator('.symbol-item').first()
-  const glyph = await s.locator('strong').innerText()
-  await s.getByRole('button', { name: /Favorite/ }).click()
-  await s.getByRole('button', { name: /Insert/ }).click()
+  await button(page, 'Symbols').click()
+  const picker = page.getByRole('region', { name: 'Quick symbols' })
+  const symbol = picker.locator('.quick-grid button').first()
+  const glyph = await symbol.innerText()
+  await symbol.click()
+  await expect(picker).toHaveCount(0)
+  await expect(e).toBeFocused()
   await expect(e).toHaveText('A' + glyph + 'B')
   await button(page, 'Frames').click()
   await page.getByLabel('Opening', { exact: true }).fill('[')
@@ -100,6 +100,12 @@ test('cursor insertion, favorite symbols and frames', async ({ page }) => {
   await expect(e).toHaveText('[A' + glyph + 'B]')
   await button(page, 'Undo').click()
   await expect(e).toHaveText('A' + glyph + 'B')
+  await button(page, 'Symbols').click()
+  await button(page, 'All symbols').click()
+  const first = page.locator('.symbol-item').first()
+  await first.getByRole('button', { name: /^Favorite / }).click()
+  await page.getByLabel('Symbol category').selectOption('Favorites')
+  await expect(page.locator('.symbol-item')).toHaveCount(1)
 })
 test('saved creations, draft restore, library export and safe merge', async ({
   page,
@@ -299,6 +305,7 @@ test('budget-fit gradient, plain-text paste and keyboard history', async ({
 }) => {
   const e = textbox(page)
   await e.fill('Join the harvest under a little moon tonight')
+  await button(page, 'Gradients').click()
   await button(page, 'Customize').click()
   await page
     .getByRole('spinbutton', { name: 'Transitions', exact: true })
@@ -351,4 +358,83 @@ test('failed file imports leave the editor and library usable', async ({
   await expect(page.getByRole('status')).toContainText('Import failed')
   await nav(page, 'Editor')
   await expect(textbox(page)).toContainText('Meet me among the stars')
+})
+
+test('color successive words, switch typing ink and explicitly color the full caption', async ({
+  page,
+}) => {
+  const e = textbox(page)
+  await button(page, 'Code').click()
+  await page.getByLabel('Game formatting').fill('Red Moon')
+  await button(page, 'Visual').click()
+  async function placeAt(index: number) {
+    await e.evaluate((el, offset) => {
+      el.focus()
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      let n: Node | null,
+        remaining = offset
+      while ((n = walker.nextNode())) {
+        if (remaining <= n.textContent!.length) {
+          const r = document.createRange()
+          r.setStart(n, remaining)
+          r.collapse(true)
+          const s = getSelection()!
+          s.removeAllRanges()
+          s.addRange(r)
+          document.dispatchEvent(new Event('selectionchange'))
+          return
+        }
+        remaining -= n.textContent!.length
+      }
+    }, index)
+  }
+  await placeAt(1)
+  await page.getByLabel('HEX color').fill('#ff0000')
+  await button(page, 'Apply color').click()
+  expect(await raw(page)).toBe('<#F00>Red<#432> Moon')
+  await button(page, 'Visual').click()
+  await placeAt(6)
+  await page.getByLabel('HEX color').fill('#0000ff')
+  await button(page, 'Apply color').click()
+  expect(await raw(page)).toBe('<#F00>Red<#432> <#00F>Moon')
+  await button(page, 'Visual').click()
+  await placeAt(8)
+  await page.getByLabel('Color target').selectOption('Next text')
+  await page.getByLabel('HEX color').fill('#00ff00')
+  await button(page, 'Apply color').click()
+  await expect(e).toBeFocused()
+  await page.keyboard.insertText(' Garden')
+  expect(await raw(page)).toContain('<#0F0> Garden')
+  await button(page, 'Visual').click()
+  await page.getByLabel('Color target').selectOption('Whole caption')
+  await button(page, 'Apply color').click()
+  expect(await raw(page)).toBe('<#0F0>Red Moon Garden')
+})
+test('compact counter, screenshot and theme-specific creator marks', async ({
+  page,
+}) => {
+  const summary = page.locator('.budget-summary summary')
+  await expect(summary).toContainText('remaining')
+  await expect(page.locator('.count-details')).toBeHidden()
+  await summary.click()
+  await expect(page.locator('.count-details')).toContainText('Formatting')
+  await expect(page.locator('.preview .live')).toHaveCount(0)
+  expect(
+    await page
+      .locator('.scene')
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+  ).toContain('planet-village.webp')
+  for (const mode of ['Light', 'Dark']) {
+    await page.getByLabel('Theme', { exact: true }).selectOption(mode)
+    await expect(page.locator('footer .jd-' + mode.toLowerCase())).toBeVisible()
+    await expect(page.locator('footer img[alt="JD"]:visible')).toHaveCount(1)
+  }
+  await page.setViewportSize({ width: 320, height: 730 })
+  await button(page, 'Symbols').click()
+  const picker = page.getByRole('region', { name: 'Quick symbols' })
+  await expect(picker).toBeVisible()
+  const box = await picker.boundingBox()
+  expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+  await page.keyboard.press('Escape')
+  await expect(button(page, 'Symbols')).toBeFocused()
 })

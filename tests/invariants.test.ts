@@ -60,7 +60,10 @@ it('reads intrinsic dimensions without decoding large pixel surfaces', () => {
     imageDimensions(readFileSync('public/brand/icon-192.png'), 'image/png'),
   ).toEqual([192, 192])
   expect(
-    imageDimensions(readFileSync('public/starsea.webp'), 'image/webp')[0],
+    imageDimensions(
+      readFileSync('public/planet-village.webp'),
+      'image/webp',
+    )[0],
   ).toBe(1080)
   const jpeg = Uint8Array.from([255, 216, 255, 192, 0, 17, 8, 0, 64, 0, 128, 3])
   expect(imageDimensions(jpeg, 'image/jpeg')).toEqual([128, 64])

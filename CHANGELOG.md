@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Added a compact, keyboard-accessible symbol picker below the text field. It keeps the insertion point, prioritizes tested favorites and recent symbols, and links to the searchable library.
+- Made solid color the initial styling tool. It colors the current word or selection by default, with explicit options for the next text typed or the entire caption.
+- Joined the remaining character count, expandable cost breakdown, optimization and copy actions in the preview panel. Removed the redundant Live indicator.
+- Replaced the illustrated backdrop with credited in-game scenery. Added the supplied light and dark JD marks to the footer, with fan-project information in Help.
+
 ## 1.0.0
 
 - Introduced the structured MiniCorner caption editor, visual and raw views, exact color handling, selection-aware gradient tools and a provisional export budget.

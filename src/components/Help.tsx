@@ -6,8 +6,9 @@ export function Help() {
       <ol>
         <li>Type a caption or open a template.</li>
         <li>
-          Select text to style it. With no selection, a color or gradient
-          applies to the whole caption.
+          Click a word or select a range, then choose a solid color. Choose Next
+          text to change ink while typing, or Whole caption to recolor
+          everything. Gradients apply to the selection or the whole caption.
         </li>
         <li>
           Check the preview and budget. Optimize if the caption is too long.
@@ -69,9 +70,9 @@ export function Help() {
         </tbody>
       </table>
       <p>
-        The cream caption paper and wrap width are approximations. The
-        illustrated scenery is original. Theme changes affect the studio
-        interface.
+        The paper and line wrapping approximate a MiniCorner post. The landscape
+        is an in-game screenshot from the publisher’s Petit Planet gallery.
+        Scenery © COGNOSPHERE. Theme changes affect the studio interface.
       </p>
       <p>
         <a href="https://www.reddit.com/r/PetitPlanet/comments/1ygdsg8/how_are_people_posting_colored_text_in_mini_corner/">
@@ -84,6 +85,19 @@ export function Help() {
         ·{' '}
         <a href="https://github.com/JordanDaudu/petit-studio/blob/main/docs/compatibility-matrix.md">
           Evidence matrix and dates
+        </a>
+      </p>
+      <p>
+        <a href="https://store.epicgames.com/p/petit-planet-5f821d">
+          Publisher screenshot gallery
+        </a>{' '}
+        ·{' '}
+        <a href="https://planet.hoyoverse.com/en-us/news/168315">
+          Fan Creations Guide
+        </a>{' '}
+        ·{' '}
+        <a href="https://github.com/JordanDaudu/petit-studio/blob/main/THIRD_PARTY_NOTICES.md#game-scenery-and-creator-mark">
+          Screenshot credit and legal statement
         </a>
       </p>
       <h2>Install and work offline</h2>

@@ -2,7 +2,13 @@
 
 Petit Studio includes the following runtime dependencies. Their original license notices appear below. Developer and test dependencies retain the licenses in their installed packages. Run `pnpm licenses list` to inspect the complete locked dependency tree.
 
-The landscape was generated for Petit Studio. The planet-and-pen mark, decorative swatches, templates and interface were created for this project. Petit Planet and HoYoverse belong to their respective owners.
+## Game scenery and creator mark
+
+The editor composites a cropped gameplay still from COGNOSPHERE’s [official Petit Planet gallery on the Epic Games Store](https://store.epicgames.com/p/petit-planet-5f821d) with the player's editable MiniCorner preview. [Source screenshot](https://cdn1.epicgames.com/spt-assets/ae150f8b84cc44e392fa96dcbf498a3d/petit-planet-1bfme.png). The non-commercial fan project uses the published [Petit Planet Fan Creations Guide, section III](https://planet.hoyoverse.com/en-us/news/168315). The screenshot and the game imagery visible in documentation are excluded from the project's MIT license.
+
+© COGNOSPHERE. All other property not derived from Petit Planet, and all rights, title, and interest therein (including intellectual property rights), belong to their respective rights holders.
+
+The light and dark JD footer marks are supplied by the project owner for display in Petit Studio and remain the owner’s artwork. The MIT license covers the application source. The planet-and-pen mark, decorative swatches, templates and interface were created for this project.
 
 ## @fontsource-variable/dm-sans 5.3.1
 

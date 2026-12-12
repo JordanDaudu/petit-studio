@@ -1,3 +1,5 @@
+import { QuickSymbols } from './components/QuickSymbols'
+import type { ColorTarget } from './core/color-target'
 import { useEffect, useRef, useState } from 'react'
 import {
   Palette,
@@ -30,7 +32,6 @@ import {
   Orbit,
   CloudCheck,
   ChevronRight,
-  TriangleAlert,
   Menu,
   Plus,
 } from 'lucide-react'
@@ -84,9 +85,8 @@ const nav = [
   { name: 'My creations', icon: BookHeart },
 ]
 const tabs = [
-  { name: 'Gradients', icon: Blend },
   { name: 'Solid color', icon: Palette },
-  { name: 'Symbols', icon: Stars },
+  { name: 'Gradients', icon: Blend },
   { name: 'Frames', icon: Brackets },
   { name: 'Templates', icon: LayoutTemplate },
 ]
@@ -152,7 +152,7 @@ export default function App() {
     [name, setName] = useState(start.design.name),
     [id, setId] = useState<string | null>(start.id)
   const [page, setPage] = useState(route),
-    [tab, setTab] = useState('Gradients'),
+    [tab, setTab] = useState('Solid color'),
     [lib, setLib] = useState<Library>(emptyLibrary),
     [message, notice] = useState(start.problem),
     [modal, setModal] = useState<Modal>(null),
@@ -365,11 +365,13 @@ export default function App() {
     resetRaw()
     navigate('Editor')
   }
-  function applyColor(c: string) {
-    editor.color(c)
+  function applyColor(c: string, target: ColorTarget = 'Word or selection') {
+    const feedback = editor.applyInk(c, target)
     resetRaw()
     void change((l) => ({ ...l, recentColors: recent(l.recentColors, c) }))
-    tell('Color applied.')
+    tell(feedback)
+    if (target === 'Next text' && page === 'Editor')
+      requestAnimationFrame(() => editor.focus())
   }
   function insert(s: string) {
     editor.insert(s)
@@ -477,7 +479,7 @@ export default function App() {
       setTab('Solid color')
     } else if (kind === 'symbol') {
       insert(value)
-      setTab('Symbols')
+      setTab('Solid color')
     } else if (kind === 'frame') {
       const f =
         frames.find((x) => x.name === value) ??
@@ -556,7 +558,6 @@ export default function App() {
           extract={() => setModal('extract')}
         />
       )
-    if (t === 'Symbols') return symbolPanel
     if (t === 'Frames') return <Frames {...lp} doc={doc} editor={editor} />
     return templatePanel
   }
@@ -768,6 +769,15 @@ export default function App() {
                 )}
                 <div className="editor-foot">
                   <div className="buttons">
+                    <QuickSymbols
+                      library={lib}
+                      insert={insert}
+                      openLibrary={() => navigate('Symbols')}
+                      focusEditor={() =>
+                        requestAnimationFrame(() => editor.focus())
+                      }
+                    />
+                    <i className="separator" />
                     <IconButton
                       title="Undo"
                       disabled={!history.undo}
@@ -815,9 +825,6 @@ export default function App() {
                       <Trash2 />
                     </IconButton>
                   </div>
-                  <span className="selection-hint">
-                    Select text to style a word or phrase.
-                  </span>
                   <span className="draft">
                     <CloudCheck size={14} />
                     {draftStatus}
@@ -865,17 +872,17 @@ export default function App() {
                     </ChipIcon>
                     <h2>Live preview</h2>
                   </div>
-                  <span className="live">
-                    <i />
-                    Live
-                  </span>
                 </div>
                 {gamePreview}
                 <div className="preview-caption">
-                  <span>
-                    <Orbit size={14} />
-                    MiniCorner post
-                  </span>
+                  <a
+                    className="scenery-credit"
+                    href="https://store.epicgames.com/p/petit-planet-5f821d"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Screenshot © COGNOSPHERE
+                  </a>
                   <button
                     className="text-btn"
                     onClick={() => setModal('preview')}
@@ -883,65 +890,53 @@ export default function App() {
                     Expand <Eye size={14} />
                   </button>
                 </div>
-              </section>
-              <section className="panel budget">
-                <div className="subheading">
-                  <h2>Character budget</h2>
-                  <IconButton
-                    title="About the character budget"
-                    onClick={() => navigate('Help')}
-                  >
-                    <CircleHelp />
-                  </IconButton>
-                </div>
-                <div className="meter-line">
-                  <strong>
-                    {b.total}
-                    <small> / 92</small>
-                  </strong>
-                  <span className={b.issue ? 'warning' : 'fits'}>
-                    {b.issue ? (
-                      <TriangleAlert size={13} />
-                    ) : (
-                      <Check size={13} />
-                    )}{' '}
-                    {b.issue ? 'Check caption' : 'Within limit'}
-                  </span>
-                </div>
-                <progress
-                  aria-label="Character budget used"
-                  max={92}
-                  value={Math.min(92, b.total)}
-                />
-                <div className="budget-details">
-                  <span>
-                    Visible text <b>{b.visible}</b>
-                  </span>
-                  <span>
-                    Formatting <b>{b.overhead}</b>
-                  </span>
-                  <span>
-                    Remaining <b>{b.remaining}</b>
-                  </span>
-                </div>
-                {b.issue && <p className="warn">{b.issue}</p>}
-                <div className="export-actions">
-                  <button
-                    className="secondary"
-                    disabled={!doc.length || !!rawError}
-                    onClick={() => setModal('optimize')}
-                  >
-                    <WandSparkles size={16} />
-                    Optimize
-                  </button>
-                  <button
-                    className="primary"
-                    disabled={!b.valid || !!rawError}
-                    onClick={() => void copyCaption()}
-                  >
-                    {copied ? <Check size={17} /> : <Copy size={17} />}{' '}
-                    {copied ? 'Copied' : 'Copy caption'}
-                  </button>
+                <div className="export-strip">
+                  <details className="budget-summary">
+                    <summary>
+                      <span>
+                        <strong>{b.total}</strong> / {profile.limit} units{' '}
+                        <ChevronDown size={13} />
+                      </span>
+                      <span className={b.issue ? 'count-over' : ''}>
+                        {b.remaining < 0
+                          ? -b.remaining + ' over limit'
+                          : b.remaining + ' remaining'}
+                      </span>
+                    </summary>
+                    <div className="count-details">
+                      <span>
+                        Visible text <b>{b.visible}</b>
+                      </span>
+                      <span>
+                        Formatting <b>{b.overhead}</b>
+                      </span>
+                      <a href="#/help">How counting works</a>
+                    </div>
+                  </details>
+                  <progress
+                    aria-label="Character budget used"
+                    max={profile.limit}
+                    value={Math.min(profile.limit, b.total)}
+                  />
+                  {b.issue && <p className="warn">{b.issue}</p>}
+                  <div className="export-actions">
+                    <button
+                      className="secondary"
+                      disabled={!doc.length || !!rawError}
+                      onClick={() => setModal('optimize')}
+                    >
+                      <WandSparkles size={16} />
+                      Optimize
+                    </button>
+                    <button
+                      className="primary"
+                      disabled={!b.valid || !!rawError}
+                      onClick={() => void copyCaption()}
+                    >
+                      {copied ? <Check size={17} /> : <Copy size={17} />}{' '}
+                      {copied ? 'Copied' : 'Copy caption'}
+                    </button>
+                  </div>
                 </div>
               </section>
             </aside>
@@ -996,7 +991,19 @@ export default function App() {
           <img alt="" src={assetUrl('brand/favicon.svg')} />
           Petit Studio
         </span>
-        <span>Unofficial fan tool · Unaffiliated with HoYoverse</span>
+        <span className="creator-credit">
+          Made by{' '}
+          <img
+            className="jd-light"
+            src={assetUrl('brand/jd-light.webp')}
+            alt="JD"
+          />
+          <img
+            className="jd-dark"
+            src={assetUrl('brand/jd-dark.webp')}
+            alt="JD"
+          />
+        </span>
         <a href="#/help">Compatibility & help</a>
       </footer>
       {modal === 'extract' && (

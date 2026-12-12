@@ -1,10 +1,10 @@
-# Initial release status
+# Implementation status
 
 | Area                                                        | Application status                              | Evidence or remaining verification                                                                           |
 | ----------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Editing, selection, colors, breaks, undo and raw formatting | Implemented and browser-tested                  | Selected-word reset, paste, round-trip and keyboard tests                                                    |
+| Editing, selection, colors, breaks, undo and raw formatting | Implemented and browser-tested                  | Per-word colors, typed ink, selected-word reset, paste, round-trip and keyboard tests                        |
 | Gradient studio and optimization                            | Implemented and tested                          | Budget fitting, adjustable stops, before/after comparison and deterministic text-preservation tests          |
-| Palettes, symbols, frames and templates                     | Implemented and tested                          | Catalog validation and browser insert, favorite and customize flows                                          |
+| Palettes, symbols, frames and templates                     | Implemented and tested                          | Compact toolbar picker, catalog validation and browser insert, favorite and customize flows                  |
 | Screenshot palette extraction                               | Implemented and tested                          | Local worker, upload, invalid input, reordering controls and offline extraction                              |
 | Creations, sharing and persistence                          | Implemented and tested                          | Named saves, duplication, drafts, share acceptance, safe merge, version migration and export                 |
 | Themes and responsive interface                             | Implemented and reviewed                        | Four screenshots, seven viewport widths, selected accessibility rules                                        |

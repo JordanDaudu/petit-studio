@@ -12,6 +12,14 @@ pnpm test:e2e
 
 For visual review, run `pnpm preview --host 127.0.0.1 --port 4173` and, in another terminal, `node scripts/review.mjs`. It captures the four README screenshots, local review images, browser timings and accessibility findings. Generated test traces and review artifacts stay outside version control.
 
+## Version 1.1 editor refinements
+
+All 35 domain tests and 45 Playwright workflow tests passed locally. The browser matrix covers Chromium, Firefox and WebKit, including consecutive word colors, new typing ink, explicit whole-caption styling, quick symbol insertion and focus restoration, counter disclosure, both JD footer marks and the publisher-supplied village backdrop. The 320-pixel test checks the open symbol picker stays inside the viewport.
+
+All 14 audited views passed the selected axe rules, including the open symbol picker. The four screenshots in the README show the revised interface. The retained 1.0 release and its screenshots are available at the release tag.
+
+Unit tests covered 81.61% of domain-module lines. In one unthrottled local Chromium run at 1440 × 1000, navigation took 62 ms and first contentful paint took 140 ms. The console recorded no page errors during this review.
+
 ## Initial release results
 
 - Formatting, ESLint, strict TypeScript, production compilation and offline-cache generation passed.
