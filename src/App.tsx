@@ -3,15 +3,8 @@ import { defaultColorTarget, type ColorTarget } from './core/color-target'
 import { useEffect, useRef, useState } from 'react'
 import {
   Palette,
-  Stars,
   LayoutTemplate,
-  BookHeart,
-  PenLine,
-  Sun,
-  Moon,
-  Monitor,
   ChevronDown,
-  CircleHelp,
   BookmarkPlus,
   Share2,
   Check,
@@ -31,7 +24,6 @@ import {
   Orbit,
   CloudCheck,
   ChevronRight,
-  Menu,
   Plus,
 } from 'lucide-react'
 import {
@@ -67,16 +59,16 @@ import { Colors, Symbols, Frames, Templates } from './components/Assets'
 import { Extractor } from './components/Extractor'
 import { Creations } from './components/Creations'
 import { Help } from './components/Help'
-import { SectionIcon } from './components/SectionIcon'
+import { StudioIcon } from './components/StudioIcon'
 import './style.css'
 
 const nav = [
-  { name: 'Editor', icon: PenLine },
-  { name: 'Palettes', icon: Palette },
-  { name: 'Symbols', icon: Stars },
-  { name: 'Templates', icon: LayoutTemplate },
-  { name: 'My creations', icon: BookHeart },
-]
+  { name: 'Editor', icon: 'caption' },
+  { name: 'Palettes', icon: 'palettes' },
+  { name: 'Symbols', icon: 'symbols' },
+  { name: 'Templates', icon: 'templates' },
+  { name: 'My creations', icon: 'creations' },
+] as const
 const tabs = [
   { name: 'Solid color', icon: Palette },
   { name: 'Gradients', icon: Blend },
@@ -168,6 +160,17 @@ export default function App() {
     [copied, confirmCopy] = useState(false),
     [update, setUpdate] = useState<ServiceWorkerRegistration | null>(null)
   const rawEdit = useRef(false)
+  const navLinks = useRef<HTMLElement>(null)
+  const navToggle = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (mobileNav) {
+      const links = navLinks.current
+      const first =
+        links?.querySelector<HTMLAnchorElement>('[aria-current="page"]') ??
+        links?.querySelector('a')
+      first?.focus()
+    }
+  }, [mobileNav])
   const editor = useEditor(
       start.design.doc,
       (next) => {
@@ -520,9 +523,9 @@ export default function App() {
         <div className="post-head">
           <img
             className="minicorner-icon"
-            src={assetUrl('minicorner.webp')}
-            width="20"
-            height="20"
+            src={assetUrl('minicorner-phone.webp')}
+            width="26"
+            height="26"
             alt=""
           />
           <span>MiniCorner</span>
@@ -578,28 +581,42 @@ export default function App() {
             <img src={assetUrl('brand/favicon.svg')} alt="" />
             <span>Petit Studio</span>
           </a>
-          <nav aria-label="Main navigation" className={mobileNav ? 'open' : ''}>
-            {nav.map(({ name, icon: Icon }) => (
+          <nav
+            id="studio-navigation"
+            ref={navLinks}
+            aria-label="Main navigation"
+            className={mobileNav ? 'open' : ''}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && mobileNav) {
+                setMobileNav(false)
+                navToggle.current?.focus()
+              }
+            }}
+          >
+            {nav.map(({ name, icon }) => (
               <a
                 href={'#/' + slug(name)}
                 key={name}
                 aria-current={page === name ? 'page' : undefined}
                 onClick={() => setMobileNav(false)}
               >
-                <Icon size={17} />
+                <StudioIcon kind={icon} placement="header" />
                 {name}
               </a>
             ))}
           </nav>
           <div className="header-tools">
             <label className="theme" title="Theme">
-              {theme === 'Dark' ? (
-                <Moon />
-              ) : theme === 'Light' ? (
-                <Sun />
-              ) : (
-                <Monitor />
-              )}
+              <StudioIcon
+                kind={
+                  theme === 'Dark'
+                    ? 'dark'
+                    : theme === 'Light'
+                      ? 'light'
+                      : 'system'
+                }
+                placement="header"
+              />
               <span>{theme}</span>
               <ChevronDown size={13} />
               <select
@@ -616,15 +633,20 @@ export default function App() {
               title="Compatibility and help"
               onClick={() => navigate('Help')}
             >
-              <CircleHelp />
+              <StudioIcon kind="help" placement="header" />
             </IconButton>
             <button
               className="mobile-menu icon-button"
-              aria-label="Open navigation"
+              ref={navToggle}
+              aria-label={mobileNav ? 'Close navigation' : 'Open navigation'}
+              aria-controls="studio-navigation"
               aria-expanded={mobileNav}
               onClick={() => setMobileNav(!mobileNav)}
             >
-              <Menu />
+              <StudioIcon
+                kind={mobileNav ? 'close' : 'menu'}
+                placement="header"
+              />
             </button>
           </div>
         </div>
@@ -677,7 +699,7 @@ export default function App() {
               <section className="panel composer">
                 <div className="panel-title">
                   <div className="title-with">
-                    <SectionIcon kind="caption" />
+                    <StudioIcon kind="caption" />
                     <h2>Your caption</h2>
                   </div>
                   <div className="segmented">
@@ -831,7 +853,7 @@ export default function App() {
               <section className="panel toolbox">
                 <div className="panel-title">
                   <div className="title-with">
-                    <SectionIcon kind="tools" />
+                    <StudioIcon kind="tools" />
                     <h2>Styling tools</h2>
                   </div>
                   <button
@@ -862,7 +884,7 @@ export default function App() {
               <section className="panel preview">
                 <div className="panel-title">
                   <div className="title-with">
-                    <SectionIcon kind="preview" />
+                    <StudioIcon kind="preview" />
                     <h2>Live preview</h2>
                   </div>
                   <button

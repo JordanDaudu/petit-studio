@@ -72,7 +72,7 @@ export function Help() {
       <p>
         The paper and line wrapping approximate a MiniCorner post. The landscape
         is an in-game screenshot from the publisher’s Petit Planet gallery. The
-        MiniCorner icon comes from the in-game friend menu. Game artwork ©
+        MiniCorner icon comes from the game’s phone screen. Game artwork ©
         COGNOSPHERE. Theme changes affect the studio interface.
       </p>
       <p>

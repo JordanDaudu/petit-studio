@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Corrected the MiniCorner preview icon using the pinwheel tile from the in-game phone. The previous icon came from the friend interaction menu.
+- Added original illustrations to all five header destinations and to the theme, help and mobile menu controls. The compact menu shows every icon, focuses the current destination on open and returns to the menu button on Escape.
+
 ## 1.2.0
 
 - Picking ink at the cursor sets the color of the next letters you type, even inside an existing word. Selecting letters recolors that exact range. Swatches, the color picker and sampled screen colors apply immediately.

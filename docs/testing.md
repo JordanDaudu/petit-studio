@@ -12,6 +12,12 @@ pnpm test:e2e
 
 For visual review, run `pnpm preview --host 127.0.0.1 --port 4173` and, in another terminal, `node scripts/review.mjs`. It captures the four README screenshots, local review images, browser timings and accessibility findings. Generated test traces and review artifacts stay outside version control.
 
+## Version 1.3 header and phone tile
+
+All 35 unit tests and 51 Playwright cases passed locally. Each browser visited the five illustrated header destinations and checked their active state, then opened and dismissed the compact menu at 960, 768 and 320 pixels. The tests checked keyboard focus on open and on Escape. The MiniCorner asset's decoded pixels matched the 104 × 104 crop of the supplied in-game phone screenshot.
+
+Desktop and mobile screenshots cover both themes. The open mobile navigation was also reviewed and included in the accessibility audit. Across 15 views, the selected axe rules returned zero violations and the browser recorded no page errors. A local unthrottled Chromium run at 1440 × 1000 took 101 ms for navigation and reached first contentful paint at 252 ms.
+
 ## Version 1.2 typing ink and artwork
 
 All 35 unit tests and 48 browser cases passed. In Chromium, Firefox and WebKit, clicking between the “t” and “l” of “Stlight” and picking a different swatch for each missing letter produced “Starlight”. The test checked the exact exported color prefixes, the return to default ink before “light” and keyboard focus after each swatch.

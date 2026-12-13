@@ -183,6 +183,8 @@ button svg {
   top: 8px;
 }
 .topbar {
+  position: relative;
+  z-index: 6;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -253,7 +255,7 @@ nav a,
   gap: 7px;
 }
 nav a {
-  padding: 10px 13px;
+  padding: 8px 12px;
   border-radius: 8px;
   text-decoration: none;
   color: var(--muted);
@@ -275,9 +277,6 @@ nav a[aria-current='page'] {
   gap: 6px;
   font-size: 13px;
   font-weight: 650;
-}
-.theme > svg:first-child {
-  width: 17px;
 }
 .theme select {
   position: absolute;
@@ -414,9 +413,20 @@ aside,
 .section-icon {
   width: 42px;
   height: 42px;
+}
+.header-icon {
+  width: 29px;
+  height: 29px;
+}
+.header-tools .header-icon {
+  width: 25px;
+  height: 25px;
+}
+.section-icon,
+.header-icon {
   filter: drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 2px #39294425);
 }
-:root[data-theme='dark'] .section-icon {
+:root[data-theme='dark'] :is(.section-icon, .header-icon) {
   filter: drop-shadow(0 1px 0 #eadfed85);
 }
 .segmented {
@@ -679,7 +689,7 @@ aside,
   text-align: left;
 }
 .minicorner-icon {
-  border-radius: 6px;
+  border-radius: 29%;
 }
 .words {
   white-space: pre-wrap;
@@ -1105,6 +1115,30 @@ dialog .extractor > * + * {
     width: 14px;
   }
 }
+@media (max-width: 960px) {
+  .mobile-menu {
+    display: inline-grid !important;
+  }
+  .topinner nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--surface);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 14px #36283b12;
+  }
+  .topinner nav.open {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 4px;
+  }
+  .topinner nav a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+}
 @media (max-width: 850px) {
   .topinner {
     height: 62px;
@@ -1118,12 +1152,6 @@ dialog .extractor > * + * {
   }
   .header-tools {
     gap: 8px;
-  }
-  nav a {
-    padding: 8px 6px;
-  }
-  nav a svg {
-    display: none;
   }
   .workspace {
     grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
@@ -1182,32 +1210,6 @@ dialog .extractor > * + * {
   .topinner {
     height: 57px;
     padding: 0 16px;
-  }
-  .mobile-menu {
-    display: inline-grid !important;
-  }
-  .topinner nav {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 57px;
-    z-index: 5;
-    background: var(--surface);
-    padding: 10px 16px;
-    box-shadow: 0 8px 10px #0001;
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .topinner nav.open {
-    display: flex;
-  }
-  .topinner nav a {
-    min-height: 40px;
-    padding: 8px;
-  }
-  .topinner nav a svg {
-    display: block;
   }
   .header-tools {
     gap: 7px;

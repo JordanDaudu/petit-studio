@@ -259,6 +259,41 @@ test('theme persistence, system changes, mobile navigation and responsive widths
   await nav(page, 'Symbols')
   await expect(page.getByLabel('Search symbols')).toBeVisible()
 })
+test('illustrated header destinations work in desktop and compact navigation', async ({
+  page,
+}) => {
+  const menu = page.getByRole('navigation', { name: 'Main navigation' })
+  for (const name of [
+    'Editor',
+    'Palettes',
+    'Symbols',
+    'Templates',
+    'My creations',
+  ]) {
+    const link = menu.getByRole('link', { name, exact: true })
+    await expect(link.locator('.header-icon')).toBeVisible()
+    await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true')
+    await link.click()
+    await expect(link).toHaveAttribute('aria-current', 'page')
+  }
+  for (const width of [961, 960, 768, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    if (width > 960) {
+      await expect(menu).toBeVisible()
+      continue
+    }
+    await button(page, 'Open navigation').click()
+    await expect(menu.getByRole('link', { name: 'My creations' })).toBeFocused()
+    await expect(menu.locator('.header-icon:visible')).toHaveCount(5)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width)
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(button(page, 'Open navigation')).toBeFocused()
+  }
+})
+
 test('clipboard action outputs the canonical game text', async ({
   page,
   context,
@@ -468,13 +503,13 @@ test('compact counter, screenshot and theme-specific creator marks', async ({
   ).toHaveCount(0)
   await expect(page.locator('.post-head img')).toHaveAttribute(
     'src',
-    /minicorner\.webp$/,
+    /minicorner-phone\.webp$/,
   )
   expect(
     await page
       .locator('.post-head img')
       .evaluate((el) => (el as HTMLImageElement).naturalWidth),
-  ).toBeGreaterThan(0)
+  ).toBe(104)
   await expect(page.locator('.section-icon')).toHaveCount(3)
   await page.evaluate(() => document.fonts.ready)
   expect(
