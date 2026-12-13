@@ -116,6 +116,8 @@ export function contrast(color: string) {
   return (l[0] + 0.05) / (l[1] + 0.05)
 }
 export const sample: Caption = [
-  { text: 'Meet me among the stars', color: '#775599' },
-  { text: ' ☆', color: '#aa6644' },
+  { text: 'Meet me among the ', color: '#775599' },
+  { text: 'st', color: '#336677' },
+  { text: 'ar', color: '#994466' },
+  { text: 's ☆', color: '#995533' },
 ]

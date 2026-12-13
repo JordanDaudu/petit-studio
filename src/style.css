@@ -1,5 +1,14 @@
 @import 'prosemirror-view/style/prosemirror.css';
 @font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2')
+    format('woff2');
+}
+@font-face {
   font-family: 'DM Sans Variable';
   font-style: normal;
   font-weight: 100 1000;
@@ -28,9 +37,6 @@
   --on-primary: #fff;
   --border: #e2dce2;
   --line: #eee8e9;
-  --peach: #faece1;
-  --sage: #e7f0e6;
-  --green: #42654e;
   --warn: #884b27;
   --shadow: 0 3px 12px #49374806;
   --space: 22px;
@@ -50,9 +56,6 @@
   --on-primary: #21152e;
   --border: #454052;
   --line: #393447;
-  --peach: #483532;
-  --sage: #2c3f39;
-  --green: #abd8b7;
   --warn: #f4bc92;
   --shadow: 0 3px 12px #110e1a1a;
   color-scheme: dark;
@@ -127,21 +130,24 @@ p {
 h1,
 h2,
 h3,
-h4,
+h4 {
+  font-family: 'Bricolage Grotesque', var(--display);
+}
 .brand {
   font-family: var(--display);
 }
 h1 {
   font-size: clamp(34px, 3.4vw, 50px);
-  font-weight: 850;
+  font-weight: 790;
+  font-variation-settings: 'opsz' 72;
   line-height: 1.12;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.045em;
 }
 h2 {
   font-size: 22px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.033em;
   line-height: 1.2;
-  font-weight: 830;
+  font-weight: 760;
 }
 h3 {
   font-size: 16px;
@@ -219,7 +225,6 @@ nav,
 .gradient-actions,
 .export-actions,
 .post-head,
-.preview-caption,
 .color-form,
 .extracted-row,
 .checkbox,
@@ -396,7 +401,6 @@ aside,
 .panel-title,
 .subheading,
 .editor-foot,
-.preview-caption,
 .gradient-actions {
   justify-content: space-between;
   gap: 10px;
@@ -407,26 +411,13 @@ aside,
 .title-with {
   gap: 10px;
 }
-.chip-icon {
-  width: 34px;
-  height: 34px;
-  display: inline-grid;
-  place-items: center;
-  background: var(--tint);
-  color: var(--accent);
-  border-radius: 10px;
+.section-icon {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 2px #39294425);
 }
-.chip-icon svg {
-  width: 18px;
-  height: 18px;
-}
-.chip-icon.peach {
-  background: var(--peach);
-  color: #9f653e;
-}
-.chip-icon.sage {
-  background: var(--sage);
-  color: var(--green);
+:root[data-theme='dark'] .section-icon {
+  filter: drop-shadow(0 1px 0 #eadfed85);
 }
 .segmented {
   display: flex;
@@ -687,35 +678,14 @@ aside,
   margin-bottom: 9px;
   text-align: left;
 }
-.planet-stamp {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #eee8f3;
-  color: #866b9d;
-}
-.post-star {
-  margin-left: auto;
-  color: #9d815e;
-  font-size: 16px;
+.minicorner-icon {
+  border-radius: 6px;
 }
 .words {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.preview-caption {
-  padding: 11px var(--space) 15px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.preview-caption > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.preview-caption .text-btn {
+.preview .panel-title .text-btn {
   font-size: 12px;
 }
 progress {
@@ -1168,9 +1138,9 @@ dialog .extractor > * + * {
   .panel-title {
     padding: 14px;
   }
-  .chip-icon {
-    width: 28px;
-    height: 28px;
+  .section-icon {
+    width: 33px;
+    height: 33px;
   }
   h2 {
     font-size: 19px;
@@ -1558,10 +1528,6 @@ dialog .extractor > * + * {
     min-height: 130px;
     padding: 12px;
   }
-  .preview-caption {
-    padding-top: 7px;
-    padding-bottom: 8px;
-  }
   .export-strip {
     padding-top: 10px;
     padding-bottom: 13px;
@@ -1639,11 +1605,4 @@ dialog .extractor > * + * {
 .symbol-item .icon-button {
   min-width: 27px;
   min-height: 30px;
-}
-
-.scenery-credit {
-  color: var(--muted);
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }

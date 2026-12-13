@@ -2,16 +2,16 @@
 
 **Make every word a little more magical.**
 
-A private, offline-capable caption editor for Petit Planet players. Write a MiniCorner post, style individual words, and copy the exact game markup with its formatting cost included.
+A private, offline-capable caption editor for Petit Planet players. Change ink as you type a MiniCorner post, color individual letters, and copy the game markup with its formatting cost included.
 
 [Open Petit Studio](https://jordandaudu.github.io/petit-studio/) · [Compatibility evidence](docs/compatibility-matrix.md) · [Testing](docs/testing.md)
 
-![Petit Studio caption editor showing a colored caption, word-color controls, a Petit Planet village scene and the copy action](docs/screenshots/desktop-light.png)
+![Petit Studio with a multicolor caption, typing ink controls, a Petit Planet village scene and the copy action](docs/screenshots/desktop-light.png)
 
 ## Make a caption
 
 1. Write in **Your caption** or customize an entry in **Templates**.
-2. Click any word and choose a swatch, or select a range first. Switch to **Next text** to change typing color. **Whole caption** is available explicitly. The **Symbols** button below the text inserts at the cursor.
+2. Choose a swatch and keep typing, even halfway through a word. To recolor existing letters, select them first. **Word or selection** and **Whole caption** are available in the color target menu. The **Symbols** button below the text inserts at the cursor.
 3. Watch the preview and character budget. Use **Optimize** to compare results when formatting is expensive.
 4. Choose **Copy caption** and paste the result into the game's MiniCorner post description.
 5. Use **Save creation** to keep a named version, or **Share** to create a link. Opening a shared caption offers to preserve the recipient's current draft.

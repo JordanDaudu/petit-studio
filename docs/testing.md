@@ -12,6 +12,12 @@ pnpm test:e2e
 
 For visual review, run `pnpm preview --host 127.0.0.1 --port 4173` and, in another terminal, `node scripts/review.mjs`. It captures the four README screenshots, local review images, browser timings and accessibility findings. Generated test traces and review artifacts stay outside version control.
 
+## Version 1.2 typing ink and artwork
+
+All 35 unit tests and 48 browser cases passed. In Chromium, Firefox and WebKit, clicking between the “t” and “l” of “Stlight” and picking a different swatch for each missing letter produced “Starlight”. The test checked the exact exported color prefixes, the return to default ink before “light” and keyboard focus after each swatch.
+
+The font, three section illustrations, MiniCorner image and removal of the preview credit and star are covered by browser checks and the desktop/mobile screenshots. Across 14 views the selected axe rules found zero violations and the browser recorded no page errors. Domain unit tests covered 81.67% of lines. One unthrottled local Chromium navigation at 1440 × 1000 took 78 ms, with first contentful paint at 204 ms.
+
 ## Version 1.1 editor refinements
 
 All 35 domain tests and 45 Playwright workflow tests passed locally. The browser matrix covers Chromium, Firefox and WebKit, including consecutive word colors, new typing ink, explicit whole-caption styling, quick symbol insertion and focus restoration, counter disclosure, both JD footer marks and the publisher-supplied village backdrop. The 320-pixel test checks the open symbol picker stays inside the viewport.

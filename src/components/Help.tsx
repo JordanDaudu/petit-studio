@@ -71,8 +71,9 @@ export function Help() {
       </table>
       <p>
         The paper and line wrapping approximate a MiniCorner post. The landscape
-        is an in-game screenshot from the publisher’s Petit Planet gallery.
-        Scenery © COGNOSPHERE. Theme changes affect the studio interface.
+        is an in-game screenshot from the publisher’s Petit Planet gallery. The
+        MiniCorner icon comes from the in-game friend menu. Game artwork ©
+        COGNOSPHERE. Theme changes affect the studio interface.
       </p>
       <p>
         <a href="https://www.reddit.com/r/PetitPlanet/comments/1ygdsg8/how_are_people_posting_colored_text_in_mini_corner/">

@@ -128,15 +128,6 @@ export function SearchBox({
     </label>
   )
 }
-export function ChipIcon({
-  children,
-  kind = '',
-}: {
-  children: ReactNode
-  kind?: string
-}) {
-  return <span className={'chip-icon ' + kind}>{children}</span>
-}
 export const assetUrl = (s: string) => import.meta.env.BASE_URL + s
 export async function copyText(s: string) {
   if (!navigator.clipboard?.writeText)

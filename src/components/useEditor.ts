@@ -171,8 +171,7 @@ export function useEditor(
       if (target === 'Whole caption') {
         from = 1
         to = v.state.doc.content.size - 1
-      } else if (target === 'Next text') from = to
-      else if (from === to) {
+      } else if (target === 'Word or selection' && from === to) {
         const range = wordRange(v.state.doc.textContent, from - 1)
         if (range) {
           from = range[0] + 1

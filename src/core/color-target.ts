@@ -1,4 +1,6 @@
-export type ColorTarget = 'Word or selection' | 'Next text' | 'Whole caption'
+export type ColorTarget =
+  'Typing or selection' | 'Word or selection' | 'Whole caption'
+export const defaultColorTarget: ColorTarget = 'Typing or selection'
 const words = new Intl.Segmenter(undefined, { granularity: 'word' })
 // Offsets use UTF-16, matching both ProseMirror text positions and Segmenter.
 export function wordRange(

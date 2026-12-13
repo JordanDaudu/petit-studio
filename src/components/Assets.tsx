@@ -1,4 +1,4 @@
-import type { ColorTarget } from '../core/color-target'
+import { defaultColorTarget, type ColorTarget } from '../core/color-target'
 import { useState } from 'react'
 import {
   Pipette,
@@ -54,7 +54,7 @@ export function Colors({
   full?: boolean
 } & LibraryProps) {
   const [selected, setSelected] = useState('#775599'),
-    [target, setTarget] = useState<ColorTarget>('Word or selection'),
+    [target, setTarget] = useState<ColorTarget>(defaultColorTarget),
     [name, setName] = useState(''),
     [colors, setColors] = useState<string[]>([]),
     [from, setFrom] = useState('Default'),
@@ -111,16 +111,16 @@ export function Colors({
             value={target}
             onChange={(e) => setTarget(e.target.value as ColorTarget)}
           >
+            <option>{defaultColorTarget}</option>
             <option>Word or selection</option>
-            <option>Next text</option>
             <option>Whole caption</option>
           </select>
         </label>
         <p className="hint">
           {target === 'Word or selection'
             ? 'Click a word or select text, then pick a color.'
-            : target === 'Next text'
-              ? 'Pick a color and continue typing at the cursor.'
+            : target === defaultColorTarget
+              ? 'Pick an ink and keep typing. Select letters to recolor them.'
               : 'The color will apply to every word.'}
         </p>
       </div>
@@ -129,13 +129,16 @@ export function Colors({
           type="color"
           aria-label="Pick a color"
           value={c ?? '#775599'}
-          onChange={(e) => setSelected(e.target.value)}
+          onChange={(e) => use(e.target.value)}
         />
         <input
           aria-label="HEX color"
           maxLength={7}
           value={selected}
           onChange={(e) => setSelected(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && c) use(c)
+          }}
         />
         <IconButton
           title="Favorite color"
@@ -155,7 +158,7 @@ export function Colors({
                     open: () => Promise<{ sRGBHex: string }>
                   }
                 }
-                setSelected((await new api.EyeDropper().open()).sRGBHex)
+                use((await new api.EyeDropper().open()).sRGBHex)
               } catch (e) {
                 if ((e as Error).name !== 'AbortError')
                   notice('Screen color sampling is unavailable.')

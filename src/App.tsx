@@ -1,5 +1,5 @@
 import { QuickSymbols } from './components/QuickSymbols'
-import type { ColorTarget } from './core/color-target'
+import { defaultColorTarget, type ColorTarget } from './core/color-target'
 import { useEffect, useRef, useState } from 'react'
 import {
   Palette,
@@ -22,7 +22,6 @@ import {
   Trash2,
   Code2,
   Type,
-  Paintbrush,
   Blend,
   Brackets,
   ImagePlus,
@@ -62,19 +61,13 @@ import {
 } from './core/library'
 import { gradients, palettes, frames, templates } from './core/catalog'
 import { useEditor } from './components/useEditor'
-import {
-  assetUrl,
-  ChipIcon,
-  Dialog,
-  IconButton,
-  Words,
-  copyText,
-} from './components/ui'
+import { assetUrl, Dialog, IconButton, Words, copyText } from './components/ui'
 import { GradientPanel } from './components/GradientPanel'
 import { Colors, Symbols, Frames, Templates } from './components/Assets'
 import { Extractor } from './components/Extractor'
 import { Creations } from './components/Creations'
 import { Help } from './components/Help'
+import { SectionIcon } from './components/SectionIcon'
 import './style.css'
 
 const nav = [
@@ -365,13 +358,18 @@ export default function App() {
     resetRaw()
     navigate('Editor')
   }
-  function applyColor(c: string, target: ColorTarget = 'Word or selection') {
+  function applyColor(c: string, target: ColorTarget = defaultColorTarget) {
     const feedback = editor.applyInk(c, target)
     resetRaw()
     void change((l) => ({ ...l, recentColors: recent(l.recentColors, c) }))
     tell(feedback)
-    if (target === 'Next text' && page === 'Editor')
-      requestAnimationFrame(() => editor.focus())
+    if (target === defaultColorTarget) {
+      if (page === 'Editor' && !advanced && !modal) editor.focus()
+      else {
+        navigate('Editor')
+        requestAnimationFrame(() => editor.focus())
+      }
+    }
   }
   function insert(s: string) {
     editor.insert(s)
@@ -520,13 +518,14 @@ export default function App() {
     <div className="scene">
       <div className="post-paper">
         <div className="post-head">
-          <span className="planet-stamp">
-            <Orbit size={17} />
-          </span>
+          <img
+            className="minicorner-icon"
+            src={assetUrl('minicorner.webp')}
+            width="20"
+            height="20"
+            alt=""
+          />
           <span>MiniCorner</span>
-          <span className="post-star" aria-hidden="true">
-            ✧
-          </span>
         </div>
         <Words doc={doc} />
       </div>
@@ -678,9 +677,7 @@ export default function App() {
               <section className="panel composer">
                 <div className="panel-title">
                   <div className="title-with">
-                    <ChipIcon>
-                      <PenLine />
-                    </ChipIcon>
+                    <SectionIcon kind="caption" />
                     <h2>Your caption</h2>
                   </div>
                   <div className="segmented">
@@ -834,9 +831,7 @@ export default function App() {
               <section className="panel toolbox">
                 <div className="panel-title">
                   <div className="title-with">
-                    <ChipIcon kind="peach">
-                      <Paintbrush />
-                    </ChipIcon>
+                    <SectionIcon kind="tools" />
                     <h2>Styling tools</h2>
                   </div>
                   <button
@@ -867,22 +862,9 @@ export default function App() {
               <section className="panel preview">
                 <div className="panel-title">
                   <div className="title-with">
-                    <ChipIcon kind="sage">
-                      <Eye />
-                    </ChipIcon>
+                    <SectionIcon kind="preview" />
                     <h2>Live preview</h2>
                   </div>
-                </div>
-                {gamePreview}
-                <div className="preview-caption">
-                  <a
-                    className="scenery-credit"
-                    href="https://store.epicgames.com/p/petit-planet-5f821d"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Screenshot © COGNOSPHERE
-                  </a>
                   <button
                     className="text-btn"
                     onClick={() => setModal('preview')}
@@ -890,6 +872,7 @@ export default function App() {
                     Expand <Eye size={14} />
                   </button>
                 </div>
+                {gamePreview}
                 <div className="export-strip">
                   <details className="budget-summary">
                     <summary>

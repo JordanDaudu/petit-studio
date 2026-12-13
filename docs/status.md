@@ -2,7 +2,7 @@
 
 | Area                                                        | Application status                              | Evidence or remaining verification                                                                           |
 | ----------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Editing, selection, colors, breaks, undo and raw formatting | Implemented and browser-tested                  | Per-word colors, typed ink, selected-word reset, paste, round-trip and keyboard tests                        |
+| Editing, selection, colors, breaks, undo and raw formatting | Implemented and browser-tested                  | Switching ink inside a word, exact selection, optional word styling, paste, export and keyboard history      |
 | Gradient studio and optimization                            | Implemented and tested                          | Budget fitting, adjustable stops, before/after comparison and deterministic text-preservation tests          |
 | Palettes, symbols, frames and templates                     | Implemented and tested                          | Compact toolbar picker, catalog validation and browser insert, favorite and customize flows                  |
 | Screenshot palette extraction                               | Implemented and tested                          | Local worker, upload, invalid input, reordering controls and offline extraction                              |

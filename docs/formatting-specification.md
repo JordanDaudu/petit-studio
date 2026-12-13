@@ -4,6 +4,8 @@ The currently exposed destination is a MiniCorner post description. Its provisio
 
 A document is an array of `{text, color}` runs, with a canonical six-digit HEX string or `null` for the default. Empty runs disappear and adjacent equal colors merge. A line break lives inside the text as a newline.
 
+The default color target sets the typing ink at a collapsed cursor, including between two letters. It changes no stored text until the player types. When the player highlights a range, the same swatch colors only that range. Word and whole-caption operations are available through the target menu.
+
 | Input or operation          | Export           |                             Estimated cost |
 | --------------------------- | ---------------- | -----------------------------------------: |
 | Default ASCII A             | `A`              |                                          1 |

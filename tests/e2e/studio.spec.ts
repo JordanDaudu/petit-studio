@@ -388,6 +388,7 @@ test('color successive words, switch typing ink and explicitly color the full ca
       }
     }, index)
   }
+  await page.getByLabel('Color target').selectOption('Word or selection')
   await placeAt(1)
   await page.getByLabel('HEX color').fill('#ff0000')
   await button(page, 'Apply color').click()
@@ -399,7 +400,7 @@ test('color successive words, switch typing ink and explicitly color the full ca
   expect(await raw(page)).toBe('<#F00>Red<#432> <#00F>Moon')
   await button(page, 'Visual').click()
   await placeAt(8)
-  await page.getByLabel('Color target').selectOption('Next text')
+  await page.getByLabel('Color target').selectOption('Typing or selection')
   await page.getByLabel('HEX color').fill('#00ff00')
   await button(page, 'Apply color').click()
   await expect(e).toBeFocused()
@@ -410,6 +411,49 @@ test('color successive words, switch typing ink and explicitly color the full ca
   await button(page, 'Apply color').click()
   expect(await raw(page)).toBe('<#0F0>Red Moon Garden')
 })
+test('default ink changes between letters without recoloring the surrounding word', async ({
+  page,
+}) => {
+  const e = textbox(page)
+  await button(page, 'Code').click()
+  await page.getByLabel('Game formatting').fill('Stlight')
+  await button(page, 'Visual').click()
+  const point = await e.evaluate((el) => {
+    const boundary = document.createRange()
+    boundary.setStart(el.querySelector('p')!.firstChild!, 2)
+    boundary.collapse(true)
+    const caret = boundary.getBoundingClientRect(),
+      box = el.getBoundingClientRect()
+    return {
+      x: caret.left - box.left,
+      y: caret.top - box.top + caret.height / 2,
+    }
+  })
+  await e.click({ position: point })
+  expect(await e.evaluate(() => getSelection()?.focusOffset)).toBe(2)
+  await expect(page.getByLabel('Color target')).toHaveValue(
+    'Typing or selection',
+  )
+  const swatches = page.locator('.swatches').first().getByRole('button')
+  const color = async (index: number) =>
+    (await swatches.nth(index).getAttribute('aria-label'))!
+      .split(' ')[1]
+      .toUpperCase()
+  const firstInk = await color(0),
+    secondInk = await color(1)
+  await swatches.nth(0).click()
+  await expect(e).toBeFocused()
+  await expect(e).toHaveText('Stlight')
+  await page.keyboard.type('a')
+  await swatches.nth(1).click()
+  await expect(e).toBeFocused()
+  await page.keyboard.type('r')
+  await expect(e).toHaveText('Starlight')
+  expect(await raw(page)).toBe(
+    'St<' + firstInk + '>a<' + secondInk + '>r<#432>light',
+  )
+})
+
 test('compact counter, screenshot and theme-specific creator marks', async ({
   page,
 }) => {
@@ -419,6 +463,26 @@ test('compact counter, screenshot and theme-specific creator marks', async ({
   await summary.click()
   await expect(page.locator('.count-details')).toContainText('Formatting')
   await expect(page.locator('.preview .live')).toHaveCount(0)
+  await expect(
+    page.locator('.preview a[href*="epicgames.com"], .post-star'),
+  ).toHaveCount(0)
+  await expect(page.locator('.post-head img')).toHaveAttribute(
+    'src',
+    /minicorner\.webp$/,
+  )
+  expect(
+    await page
+      .locator('.post-head img')
+      .evaluate((el) => (el as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0)
+  await expect(page.locator('.section-icon')).toHaveCount(3)
+  await page.evaluate(() => document.fonts.ready)
+  expect(
+    await page
+      .locator('h2')
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontFamily),
+  ).toContain('Bricolage Grotesque')
   expect(
     await page
       .locator('.scene')

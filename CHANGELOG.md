@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Picking ink at the cursor sets the color of the next letters you type, even inside an existing word. Selecting letters recolors that exact range. Swatches, the color picker and sampled screen colors apply immediately.
+- Added Bricolage Grotesque headings and three original illustrations for the caption, styling and preview panels.
+- Used the game's MiniCorner menu icon in both previews, removed the decorative star, and moved Expand into the header. Game artwork credits are available in Help.
+
 ## 1.1.0
 
 - Added a compact, keyboard-accessible symbol picker below the text field. It keeps the insertion point, prioritizes tested favorites and recent symbols, and links to the searchable library.
