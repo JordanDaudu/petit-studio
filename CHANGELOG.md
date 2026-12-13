@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- The published studio supports private GoatCounter visit counts. Each online opening sends the same page path, including when someone opens a shared caption.
+- Replaced the cropped MiniCorner phone tile in both previews with the transparent in-game pinwheel from Gameta.
+
 ## 1.3.1
 
 - Illustrated the Solid color, Gradients, Frames and Templates tabs. On narrow panels the artwork sits above each label so all four tools fit in one row.

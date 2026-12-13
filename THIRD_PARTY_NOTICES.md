@@ -8,7 +8,7 @@ The editor composites a cropped gameplay still from COGNOSPHERE’s [official Pe
 
 © COGNOSPHERE. All other property not derived from Petit Planet, and all rights, title, and interest therein (including intellectual property rights), belong to their respective rights holders.
 
-The MiniCorner pinwheel beside the preview label is a 104 × 104 crop of the app tile from a player-supplied screenshot of the in-game phone. The tile is Petit Planet artwork © COGNOSPHERE and is excluded from the MIT license.
+The MiniCorner preview uses the transparent pinwheel illustration from Gameta’s Petit Planet guide. The icon is Petit Planet artwork © COGNOSPHERE and is excluded from the MIT license. [MiniCorner guide](https://gameta.gg/petit-planet/minicorner/) · [Original WebP](https://gameta.gg/petit-planet/mc/ui/title.webp)
 
 The light and dark JD footer marks are supplied by the project owner for display in Petit Studio and remain the owner’s artwork. The MIT license covers the application source. The planet-and-pen mark, decorative swatches, templates and interface were created for this project.
 

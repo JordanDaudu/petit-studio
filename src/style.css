@@ -711,9 +711,6 @@ aside,
   margin-bottom: 9px;
   text-align: left;
 }
-.minicorner-icon {
-  border-radius: 29%;
-}
 .words {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

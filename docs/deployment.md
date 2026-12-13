@@ -40,6 +40,14 @@ Open `http://127.0.0.1:4173/petit-studio/`. A different repository name needs a 
 
 ## Updates and releases
 
+### Private visit counts
+
+On the GoatCounter site, restrict dashboard access to logged-in users, keep the public visitor count disabled, and grant access only to the owner. In GitHub under **Settings → Secrets and variables → Actions → Variables**, set `GOATCOUNTER_SITE` to the account name from `https://ACCOUNT.goatcounter.com`. The application uses the public count endpoint without a dashboard password or API key.
+
+Run **Studio checks** on main to publish the setting. Removing the variable and redeploying disables counting. Only online visits to the official Petit Studio Pages URL are counted. Opening a tab within the editor does not add a visit. [GoatCounter settings](https://www.goatcounter.com/help/start)
+
+### Publishing a release
+
 Commit and push tested updates to main. Wait for Studio checks and the Pages environment, then verify a clean online visit, hash-route refresh and offline reload. After updating the version, changelog and notices, check a clean worktree, passing CI and the actual public site. Create an annotated release tag and push that tag explicitly. Publish a new version when changes warrant one. Leave prior tags intact.
 
 If Pages returns 404, check the source setting, project path and deployment status. If assets return 404, compare their base paths to the repository name. A waiting service worker lets existing work finish. Use the offered save-and-refresh action or close old tabs and reopen. Export your library before clearing browser site data.

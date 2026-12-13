@@ -70,7 +70,7 @@ The site is served from `https://OWNER.github.io/petit-studio/`. Create an empty
 
 ## Privacy and limits
 
-Screenshots, captions and library data stay on the device. The app has no analytics or remote processing. The hosting provider receives ordinary requests for static assets. Exporting a file or sending a share link intentionally discloses its contents to the recipient. A share link carries its caption in the URL fragment.
+Screenshots, captions and library data stay on the device. The published site supports private, cookie-free visit counts through GoatCounter. When enabled, opening the site online sends the fixed path `/petit-studio/`. Caption text, shared-link fragments, query parameters and editor actions are excluded. The hosting provider receives ordinary requests for static assets. Exporting a file or sending a share link discloses its contents to the recipient. [How GoatCounter counts visits](https://www.goatcounter.com/help/sessions)
 
 Drafts use browser storage, which can be cleared or unavailable in private browsing. Export a library backup for another device. The editor caps text at 4,096 UTF-16 units. Images are limited to 12 MiB and 32 megapixels, with a maximum side of 16,384 pixels. Link payloads over 6,500 URL-safe characters require a library export. Preview font and line wrapping are illustrative. Browser automation does not establish physical-device or in-game behavior.
 

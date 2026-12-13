@@ -518,9 +518,8 @@ export default function App() {
       <div className="post-paper">
         <div className="post-head">
           <img
-            className="minicorner-icon"
-            src={assetUrl('minicorner-phone.webp')}
-            width="26"
+            src={assetUrl('minicorner-pinwheel.webp')}
+            width="29"
             height="26"
             alt=""
           />

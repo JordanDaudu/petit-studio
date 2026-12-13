@@ -12,6 +12,12 @@ pnpm test:e2e
 
 For visual review, run `pnpm preview --host 127.0.0.1 --port 4173` and, in another terminal, `node scripts/review.mjs`. It captures the four README screenshots, local review images, browser timings and accessibility findings. Generated test traces and review artifacts stay outside version control.
 
+## Version 1.4 visit counts and MiniCorner artwork
+
+All 41 unit tests and 51 browser tests passed. In a Chromium production build using a test endpoint, opening a shared link and switching to Palettes produced one visit request. Its URL contained only the fixed site path. The referrer was the site origin, and the request contained neither credentials nor caption data. Unit tests also cover offline, automated, local and unconfigured builds.
+
+The browser tests load the 125 × 113 transparent MiniCorner pinwheel. Desktop and mobile screenshots show the artwork in both themes. The selected accessibility rules found zero violations across 15 views.
+
 ## Version 1.3 header and phone tile
 
 All 35 unit tests and 51 Playwright cases passed locally. Each browser visited the five illustrated header destinations and checked their active state, then opened and dismissed the compact menu at 960, 768 and 320 pixels. The tests checked keyboard focus on open and on Escape. The MiniCorner asset's decoded pixels matched the 104 × 104 crop of the supplied in-game phone screenshot.

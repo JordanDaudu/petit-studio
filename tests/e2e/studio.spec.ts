@@ -513,13 +513,17 @@ test('compact counter, screenshot and theme-specific creator marks', async ({
   ).toHaveCount(0)
   await expect(page.locator('.post-head img')).toHaveAttribute(
     'src',
-    /minicorner-phone\.webp$/,
+    /minicorner-pinwheel\.webp$/,
   )
-  expect(
-    await page
-      .locator('.post-head img')
-      .evaluate((el) => (el as HTMLImageElement).naturalWidth),
-  ).toBe(104)
+  const pinwheel = page.locator('.post-head img')
+  await expect
+    .poll(() =>
+      pinwheel.evaluate((img: HTMLImageElement) => [
+        img.naturalWidth,
+        img.naturalHeight,
+      ]),
+    )
+    .toEqual([125, 113])
   await expect(page.locator('.section-icon')).toHaveCount(3)
   await page.evaluate(() => document.fonts.ready)
   expect(

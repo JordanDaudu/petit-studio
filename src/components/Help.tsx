@@ -72,8 +72,8 @@ export function Help() {
       <p>
         The paper and line wrapping approximate a MiniCorner post. The landscape
         is an in-game screenshot from the publisher’s Petit Planet gallery. The
-        MiniCorner icon comes from the game’s phone screen. Game artwork ©
-        COGNOSPHERE. Theme changes affect the studio interface.
+        MiniCorner pinwheel comes from Gameta’s Petit Planet guide. Game artwork
+        © COGNOSPHERE. Theme changes affect the studio interface.
       </p>
       <p>
         <a href="https://www.reddit.com/r/PetitPlanet/comments/1ygdsg8/how_are_people_posting_colored_text_in_mini_corner/">
@@ -113,6 +113,10 @@ export function Help() {
         Captions, images, favorites, and drafts stay in this browser. Share
         links include the caption in the URL fragment. Anyone with the link can
         read it. Export a library backup before clearing browser data.
+      </p>
+      <p>
+        The published site can count visits with GoatCounter. The request sends
+        the studio’s page path. Your caption and editing activity stay private.
       </p>
       <p>
         Petit Studio is an unofficial fan project and is unaffiliated with

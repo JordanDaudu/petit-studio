@@ -1,6 +1,6 @@
 # Architecture
 
-Petit Studio is a static React and TypeScript application. Vite emits the site under a configurable repository base. All creative operations run on the device. There is no application server, account, telemetry endpoint or runtime CDN.
+Petit Studio is a static React and TypeScript application. Vite emits the site under a configurable repository base. All creative operations run on the device. The published site can send a visit count to the owner’s GoatCounter account.
 
 ## From selection to export
 
@@ -23,7 +23,7 @@ ProseMirror owns editing transactions, selection, composition and undo history. 
 
 Imported JSON passes schema and size validation. Imported game text becomes structured runs. React text nodes and the editor schema render the content. The screenshot reader checks the media type, byte size, intrinsic dimensions and pixel area before decoding. It downsamples to at most 128 pixels per side and sends pixels to a worker. The screenshot object URL is revoked when replaced or unmounted.
 
-The production CSP is an HTML meta policy for static hosting. Scripts, workers, fonts and network connections use the site origin. Inline styles enable editor marks, dynamic gradients, and user-selected colors. Images can use temporary blob URLs. The Vite development server adds its local hot-reload allowances. GitHub Pages controls HTTP response headers.
+The production CSP is an HTML meta policy for static hosting. Scripts, workers and fonts use the site origin. Configuring GoatCounter adds one HTTPS count endpoint to the connection policy. The visit request sends a fixed path and uses the site origin as its referrer. Inline styles enable editor marks, dynamic gradients, and user-selected colors. Images can use temporary blob URLs. The Vite development server adds its local hot-reload allowances. GitHub Pages controls HTTP response headers.
 
 ## Maintenance
 
