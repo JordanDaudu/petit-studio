@@ -248,13 +248,23 @@ test('theme persistence, system changes, mobile navigation and responsive widths
   await page.getByLabel('Theme', { exact: true }).selectOption('System')
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  const tabs = page.getByRole('group', { name: 'Styling tools' })
   for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 844 })
+    await expect(tabs.locator('button .tool-icon:visible')).toHaveCount(4)
+    expect(await tabs.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    )
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)
   }
   await page.setViewportSize({ width: 375, height: 812 })
+  for (const name of ['Gradients', 'Frames', 'Templates', 'Solid color']) {
+    const tab = tabs.getByRole('button', { name, exact: true })
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-pressed', 'true')
+  }
   await button(page, 'Open navigation').click()
   await nav(page, 'Symbols')
   await expect(page.getByLabel('Search symbols')).toBeVisible()

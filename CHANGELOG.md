@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Illustrated the Solid color, Gradients, Frames and Templates tabs. On narrow panels the artwork sits above each label so all four tools fit in one row.
+
 ## 1.3.0
 
 - Corrected the MiniCorner preview icon using the pinwheel tile from the in-game phone. The previous icon came from the friend interaction menu.

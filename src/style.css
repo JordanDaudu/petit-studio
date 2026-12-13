@@ -422,11 +422,16 @@ aside,
   width: 25px;
   height: 25px;
 }
+.tool-icon {
+  width: 27px;
+  height: 27px;
+}
 .section-icon,
-.header-icon {
+.header-icon,
+.tool-icon {
   filter: drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 2px #39294425);
 }
-:root[data-theme='dark'] :is(.section-icon, .header-icon) {
+:root[data-theme='dark'] :is(.section-icon, .header-icon, .tool-icon) {
   filter: drop-shadow(0 1px 0 #eadfed85);
 }
 .segmented {
@@ -511,6 +516,9 @@ aside,
   font-family: ui-monospace, monospace;
   min-height: 100px;
 }
+.toolbox {
+  container: toolbox / inline-size;
+}
 .toolbox > .panel-title {
   padding-bottom: 12px;
 }
@@ -533,6 +541,21 @@ aside,
 .tool-tabs button[aria-pressed='true'] {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+@container toolbox (max-width: 430px) {
+  .tool-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding-inline: 8px;
+  }
+  .tool-tabs button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 0 7px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
 }
 .gradient-panel,
 .asset-content {
@@ -1105,15 +1128,6 @@ dialog .extractor > * + * {
   :root {
     --space: 17px;
   }
-  .tool-tabs {
-    gap: 9px;
-  }
-  .tool-tabs button {
-    font-size: 12px;
-  }
-  .tool-tabs svg {
-    width: 14px;
-  }
 }
 @media (max-width: 960px) {
   .mobile-menu {
@@ -1156,12 +1170,6 @@ dialog .extractor > * + * {
   .workspace {
     grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
     gap: 13px;
-  }
-  .tool-tabs {
-    gap: 12px;
-  }
-  .tool-tabs button svg {
-    display: none;
   }
   .panel-title {
     padding: 14px;
@@ -1279,12 +1287,6 @@ dialog .extractor > * + * {
   .panel-title {
     padding: 13px var(--space);
   }
-  .tool-tabs {
-    gap: 14px;
-  }
-  .tool-tabs button {
-    min-height: 40px;
-  }
   .gradient-panel,
   .asset-content {
     padding: 14px var(--space);
@@ -1326,13 +1328,6 @@ dialog .extractor > * + * {
   }
 }
 @media (max-width: 370px) {
-  .tool-tabs {
-    gap: 10px;
-    padding: 0 10px;
-  }
-  .tool-tabs button {
-    font-size: 11px;
-  }
   .segmented button svg {
     display: none;
   }

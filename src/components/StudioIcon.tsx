@@ -1,4 +1,57 @@
+import { useId } from 'react'
+
+function GradientSwatch() {
+  const id = useId()
+  return (
+    <g transform="rotate(-9 22 22)">
+      <defs>
+        <linearGradient id={id}>
+          <stop stopColor="#a993d9" />
+          <stop offset=".52" stopColor="#e6a2bd" />
+          <stop offset="1" stopColor="#f4ca81" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="10" width="36" height="20" rx="5" fill={`url(#${id})`} />
+      <path d="M9 15h13" fill="none" stroke="#fff0db" />
+      <path d="m9 26-3 5v4h6v-4z" fill="#b6a0df" />
+      <path d="m35 26-3 5v4h6v-4z" fill="#f5c880" />
+    </g>
+  )
+}
+
 const drawings = {
+  solid: (
+    <g transform="rotate(-6 22 22)">
+      <path fill="#d4b296" d="M16 5h12v7H16z" />
+      <path fill="#f9e4d5" d="M15 12h14v6l6 5v11q0 4-4 4H13q-4 0-4-4V23l6-5z" />
+      <path fill="#b4789b" d="M10 26q6-4 12-1t12 0v9q0 3-3 3H13q-3 0-3-3z" />
+      <path fill="none" d="M15 15h14m-16 8 3-3" />
+    </g>
+  ),
+  gradient: <GradientSwatch />,
+  frame: (
+    <g transform="rotate(-7 22 22)">
+      <path
+        fill="#efc487"
+        fillRule="evenodd"
+        d="M5 7h34v30H5z M12 14v16h20V14z"
+      />
+      <path
+        d="m5 7 7 7m27-7-7 7m7 23-7-7M5 37l7-7"
+        fill="none"
+        stroke="#a57963"
+      />
+      <rect
+        x="8"
+        y="10"
+        width="28"
+        height="24"
+        rx="1"
+        fill="none"
+        stroke="#ffebc2"
+      />
+    </g>
+  ),
   caption: (
     <>
       <g transform="rotate(-9 22 25)">
@@ -162,7 +215,7 @@ export function StudioIcon({
   placement = 'section',
 }: {
   kind: keyof typeof drawings
-  placement?: 'section' | 'header'
+  placement?: 'section' | 'header' | 'tool'
 }) {
   return (
     <svg

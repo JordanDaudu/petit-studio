@@ -2,8 +2,6 @@ import { QuickSymbols } from './components/QuickSymbols'
 import { defaultColorTarget, type ColorTarget } from './core/color-target'
 import { useEffect, useRef, useState } from 'react'
 import {
-  Palette,
-  LayoutTemplate,
   ChevronDown,
   BookmarkPlus,
   Share2,
@@ -15,8 +13,6 @@ import {
   Trash2,
   Code2,
   Type,
-  Blend,
-  Brackets,
   ImagePlus,
   Eye,
   Copy,
@@ -70,11 +66,11 @@ const nav = [
   { name: 'My creations', icon: 'creations' },
 ] as const
 const tabs = [
-  { name: 'Solid color', icon: Palette },
-  { name: 'Gradients', icon: Blend },
-  { name: 'Frames', icon: Brackets },
-  { name: 'Templates', icon: LayoutTemplate },
-]
+  { name: 'Solid color', icon: 'solid' },
+  { name: 'Gradients', icon: 'gradient' },
+  { name: 'Frames', icon: 'frame' },
+  { name: 'Templates', icon: 'templates' },
+] as const
 const slug = (s: string) => s.toLowerCase().replaceAll(' ', '-')
 const route = () =>
   [...nav.map((n) => n.name), 'Help'].find(
@@ -865,14 +861,18 @@ export default function App() {
                     <ImagePlus />
                   </button>
                 </div>
-                <div className="tool-tabs" aria-label="Styling tools">
-                  {tabs.map(({ name, icon: Icon }) => (
+                <div
+                  className="tool-tabs"
+                  role="group"
+                  aria-label="Styling tools"
+                >
+                  {tabs.map(({ name, icon }) => (
                     <button
                       key={name}
                       aria-pressed={tab === name}
                       onClick={() => setTab(name)}
                     >
-                      <Icon size={16} />
+                      <StudioIcon kind={icon} placement="tool" />
                       {name}
                     </button>
                   ))}
