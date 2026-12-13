@@ -19,8 +19,8 @@ A private, offline-capable caption editor for Petit Planet players. Change ink a
 ## Inside the studio
 
 - A structured editor with visual formatting, plain-text paste, undo/redo, imported game markup and a synchronized raw view.
-- 15 curated palettes, exact HEX conversion, recent and favorite colors, color replacement and contrast feedback.
-- 34 gradient presets with movable stops, letter/word/line modes, alternating and repeated patterns, explicit approximation and budget fitting.
+- A default Basic palette with 16 named colors, 15 themed palettes, a custom palette builder, exact HEX conversion, recent and favorite colors, and contrast feedback.
+- 34 gradient presets with explicit selection, word and whole-caption targets, movable stops, letter/word/line modes, alternating and repeated patterns, explicit approximation and budget fitting.
 - 51 named symbol entries, 16 frames and 48 original caption templates. Search, filter, favorite and customize them.
 - Local screenshot palette extraction from PNG, JPEG and WebP, including sampling, reordering, applying and saving colors.
 - Named creations, drafts, recently copied captions, backups and versioned share links. No account is required.
@@ -76,8 +76,8 @@ Drafts use browser storage, which can be cleared or unavailable in private brows
 
 ## Project notes
 
-[Architecture](docs/architecture.md) · [Technical decisions](docs/decisions/README.md) · [Optimizer design](docs/optimizer-design.md) · [Verification status](docs/status.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Technical decisions](docs/decisions/README.md) · [Optimizer design](docs/optimizer-design.md) · [Testing](docs/testing.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-The reference MiniCorner Colorer and its community testers informed our behavioral research. Petit Studio uses an independent implementation, original branding, and a credited game screenshot from the publisher’s gallery. The project uses the owner-approved [MIT license](LICENSE). Fonts, icons and libraries retain their [third-party licenses](THIRD_PARTY_NOTICES.md).
+The reference MiniCorner Colorer and its community testers informed our behavioral research. Petit Studio uses an independent implementation, original branding, and a credited game screenshot from the publisher’s gallery. The application source uses the [MIT license](LICENSE). Fonts, icons and libraries retain their [third-party licenses](THIRD_PARTY_NOTICES.md).
 
 Petit Studio is an unofficial fan project. It is unaffiliated with HoYoverse. Petit Planet and its trademarks belong to their respective owners.

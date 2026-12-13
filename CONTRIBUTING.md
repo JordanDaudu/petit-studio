@@ -9,3 +9,5 @@ Before opening a pull request, run `pnpm check`, install the browsers with `pnpm
 Submit new palettes, symbols, frames and templates as data in `src/core/catalog.ts`. Include a meaningful name, category, preview and appropriate compatibility status. Default templates must fit the MiniCorner profile with their color tag and breaks. Only label a glyph or sequence as tested when a source demonstrates it.
 
 For game findings include date, client version, language, platform, destination, exact pasted string and what appeared after posting. Include the result seen by a second player when possible. Crop account identifiers from evidence. Use the [manual checks](docs/manual-game-verification.md) and explain any conflicting observations.
+
+CI deploys passing changes from main to GitHub Pages. Review staged paths before pushing. Follow the [release steps](docs/deployment.md) when publishing a version.

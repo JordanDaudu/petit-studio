@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Frame previews keep both decorations visible around a shortened sample when space is tight. Applying a frame uses the full text.
+- Gradients now offer explicit selection, word and whole-caption targets.
+- Solid colors opens with 16 basic colors. Build a palette is available directly below the swatches. Removed the Replace a color tool.
+
 ## 1.4.0
 
 - The published studio supports private GoatCounter visit counts. Each online opening sends the same page path, including when someone opens a shared caption.

@@ -1,3 +1,10 @@
+export const gradientTargets = [
+  'Selection or whole caption',
+  'Selection only',
+  'Word or selection',
+  'Whole caption',
+] as const
+export type GradientTarget = (typeof gradientTargets)[number]
 export type ColorTarget =
   'Typing or selection' | 'Word or selection' | 'Whole caption'
 export const defaultColorTarget: ColorTarget = 'Typing or selection'

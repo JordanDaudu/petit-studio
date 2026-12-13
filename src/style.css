@@ -951,7 +951,24 @@ textarea {
   justify-content: center;
 }
 .frame-item strong {
+  display: flex;
+  justify-content: center;
   font-size: 17px;
+}
+.frame-item strong span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.frame-item strong span:not(:nth-child(2)) {
+  flex: 0 0 auto;
+  max-width: 30%;
+}
+.frame-item strong span:nth-child(2) {
+  white-space: nowrap;
+}
+.frame-item small {
+  overflow-wrap: anywhere;
 }
 .template-grid {
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));

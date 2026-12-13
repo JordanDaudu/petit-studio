@@ -1,4 +1,8 @@
-import { wordRange, type ColorTarget } from '../core/color-target'
+import {
+  wordRange,
+  type GradientTarget,
+  type ColorTarget,
+} from '../core/color-target'
 import { useEffect, useRef } from 'react'
 import { Schema, Fragment, type Node as PMNode } from 'prosemirror-model'
 import { EditorState, TextSelection, Plugin } from 'prosemirror-state'
@@ -14,7 +18,6 @@ import {
   closeHistory,
 } from 'prosemirror-history'
 import { merge, plain, MAX_TEXT, type Caption } from '../core/format'
-import { paint, type Gradient } from '../core/gradient'
 const schema = new Schema({
   nodes: {
     doc: { content: 'paragraph' },
@@ -142,16 +145,16 @@ export function useEditor(
     tr.setSelection(TextSelection.create(tr.doc, select ? from : end, end))
     v.dispatch(tr)
   }
-  function selected() {
+  function selected(range?: number[]) {
     const v = editor.current
     if (!v) return []
-    const [f, t] = bounds()
+    const [f, t] = range ?? bounds()
     return runs(v.state.doc.firstChild!.cut(f - 1, t - 1))
   }
-  function previewSelection(doc: Caption) {
+  function previewSelection(doc: Caption, range?: number[]) {
     const view = editor.current
     if (!view) return []
-    const [from, to] = bounds()
+    const [from, to] = range ?? bounds()
     return runs(view.state.tr.replaceWith(from, to, content(doc)).doc)
   }
   return {
@@ -210,19 +213,19 @@ export function useEditor(
         true,
       )
     },
-    recolor: (old: string | null, next: string) => {
-      const [f, t] = bounds()
-      replace(
-        f,
-        t,
-        selected().map((r) => (r.color === old ? { ...r, color: next } : r)),
-        true,
-      )
+    gradientRange: (target: GradientTarget) => {
+      const view = editor.current!
+      if (target === 'Whole caption')
+        return [1, view.state.doc.content.size - 1]
+      const range = bounds(target === 'Selection or whole caption')
+      if (target === 'Word or selection' && range[0] === range[1]) {
+        const word = wordRange(view.state.doc.textContent, range[0] - 1)
+        if (word) return word.map((offset) => offset + 1)
+      }
+      return range
     },
-    gradient: (g: Gradient) => {
-      const [f, t] = bounds()
-      replace(f, t, paint(plain(selected()), g), true)
-    },
+    applyGradient: (range: number[], painted: Caption) =>
+      replace(range[0], range[1], painted, true),
     insert: (s: string) => {
       const v = editor.current!
       v.dispatch(closeHistory(v.state.tr).insertText(s))

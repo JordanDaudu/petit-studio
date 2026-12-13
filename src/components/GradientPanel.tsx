@@ -14,6 +14,7 @@ import {
   Copy,
   Heart,
 } from 'lucide-react'
+import { gradientTargets, type GradientTarget } from '../core/color-target'
 import { gradients } from '../core/catalog'
 import {
   type Gradient,
@@ -33,6 +34,8 @@ export const gradientCss = (g: Gradient) =>
 export function GradientPanel({
   value,
   set,
+  target,
+  setTarget,
   apply,
   lib,
   fav,
@@ -41,6 +44,8 @@ export function GradientPanel({
 }: {
   value: Gradient
   set: (g: Gradient) => void
+  target: GradientTarget
+  setTarget: (target: GradientTarget) => void
   apply: (fit?: boolean) => void
   lib: Library
   fav: (s: string) => void
@@ -105,6 +110,17 @@ export function GradientPanel({
           </select>
         </label>
       )}
+      <label className="inline-label">
+        Color target
+        <select
+          value={target}
+          onChange={(e) => setTarget(e.target.value as GradientTarget)}
+        >
+          {gradientTargets.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </label>
       <div className="gradient-grid">
         {(all ? items : items.slice(0, 6)).map((p, i) => (
           <div

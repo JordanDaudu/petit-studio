@@ -8,7 +8,9 @@ export function Help() {
         <li>
           Click a word or select a range, then choose a solid color. Choose Next
           text to change ink while typing, or Whole caption to recolor
-          everything. Gradients apply to the selection or the whole caption.
+          everything. For a gradient, choose a color target and select Apply
+          gradient. Word or selection uses the word at your cursor when no text
+          is selected.
         </li>
         <li>
           Check the preview and budget. Optimize if the caption is too long.

@@ -33,7 +33,27 @@ export interface Template {
   color: string
 }
 
+export const basicColors: Record<string, string> = {
+  '#000000': 'Black',
+  '#ffffff': 'White',
+  '#808080': 'Gray',
+  '#ff0000': 'Red',
+  '#ffa500': 'Orange',
+  '#ffff00': 'Yellow',
+  '#00ff00': 'Lime',
+  '#008000': 'Green',
+  '#008080': 'Teal',
+  '#00ffff': 'Cyan',
+  '#0000ff': 'Blue',
+  '#000080': 'Navy',
+  '#800080': 'Purple',
+  '#ff00ff': 'Magenta',
+  '#ffc0cb': 'Pink',
+  '#a52a2a': 'Brown',
+}
+
 export const palettes: Palette[] = [
+  { name: 'Basic', colors: Object.keys(basicColors) },
   {
     name: 'Sakura',
     colors: ['#69354d', '#a65573', '#d986a0', '#efaec3', '#f8dce5', '#8b996f'],

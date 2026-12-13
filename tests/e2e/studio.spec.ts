@@ -479,24 +479,15 @@ test('default ink changes between letters without recoloring the surrounding wor
   await expect(page.getByLabel('Color target')).toHaveValue(
     'Typing or selection',
   )
-  const swatches = page.locator('.swatches').first().getByRole('button')
-  const color = async (index: number) =>
-    (await swatches.nth(index).getAttribute('aria-label'))!
-      .split(' ')[1]
-      .toUpperCase()
-  const firstInk = await color(0),
-    secondInk = await color(1)
-  await swatches.nth(0).click()
+  await button(page, 'Apply Red #ff0000').click()
   await expect(e).toBeFocused()
   await expect(e).toHaveText('Stlight')
   await page.keyboard.type('a')
-  await swatches.nth(1).click()
+  await button(page, 'Apply Blue #0000ff').click()
   await expect(e).toBeFocused()
   await page.keyboard.type('r')
   await expect(e).toHaveText('Starlight')
-  expect(await raw(page)).toBe(
-    'St<' + firstInk + '>a<' + secondInk + '>r<#432>light',
-  )
+  expect(await raw(page)).toBe('St<#F00>a<#00F>r<#432>light')
 })
 
 test('compact counter, screenshot and theme-specific creator marks', async ({
@@ -550,4 +541,57 @@ test('compact counter, screenshot and theme-specific creator marks', async ({
   expect(box!.x + box!.width).toBeLessThanOrEqual(320)
   await page.keyboard.press('Escape')
   await expect(button(page, 'Symbols')).toBeFocused()
+})
+
+test('basic palette, scoped gradients and long frame samples', async ({
+  page,
+}) => {
+  await expect(
+    page.getByRole('combobox', { name: 'Palette', exact: true }),
+  ).toHaveValue('Basic')
+  await expect(button(page, 'Apply Red #ff0000')).toBeVisible()
+  await button(page, 'Build a palette').click()
+  await expect(page.getByLabel('Palette name')).toBeVisible()
+  const editor = textbox(page)
+  await button(page, 'Code').click()
+  await page.getByLabel('Game formatting').fill('Moon River')
+  await button(page, 'Visual').click()
+  await editor.press('End')
+  await editor.press('ArrowLeft')
+  await button(page, 'Gradients').click()
+  const target = page.getByLabel('Color target')
+  await target.selectOption('Selection only')
+  await button(page, 'Apply gradient').click()
+  await expect(page.getByRole('status')).toContainText('Select text')
+  await target.selectOption('Word or selection')
+  await button(page, 'Apply gradient').click()
+  expect(await raw(page)).toMatch(/^Moon <#[^>]+>R/)
+  await button(page, 'Visual').click()
+  await target.selectOption('Whole caption')
+  await button(page, 'Apply gradient').click()
+  expect(await raw(page)).toMatch(/^<#[^>]+>M/)
+  await button(page, 'Visual').click()
+  const longWord = 'asdasd'.repeat(30)
+  await editor.fill(longWord)
+  await button(page, 'Frames').click()
+  for (const width of [1920, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 })
+    const cards = page.locator('.frame-item')
+    expect(await cards.count()).toBeGreaterThan(0)
+    expect(
+      await cards.evaluateAll((items) =>
+        items.every((item) => {
+          const sample = item.querySelector('strong')!
+          const tail = sample.lastElementChild!.getBoundingClientRect()
+          return (
+            sample.scrollWidth <= sample.clientWidth + 1 &&
+            tail.width > 0 &&
+            tail.right <= item.getBoundingClientRect().right
+          )
+        }),
+      ),
+    ).toBe(true)
+  }
+  await page.locator('.frame-item').first().getByRole('button').first().click()
+  await expect(editor).toContainText(longWord)
 })

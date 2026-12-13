@@ -6,12 +6,17 @@ import {
   Copy,
   Plus,
   ImagePlus,
-  PaintBucket,
   Check,
   Sparkles,
   Bookmark,
 } from 'lucide-react'
-import { palettes, frames, symbols, templates } from '../core/catalog'
+import {
+  basicColors,
+  palettes,
+  frames,
+  symbols,
+  templates,
+} from '../core/catalog'
 import {
   budget,
   contrast,
@@ -43,30 +48,29 @@ export function Colors({
   fav,
   save,
   notice,
-  editor,
   apply,
   extract,
   full = false,
 }: {
-  editor: Editor
   apply: (c: string, target: ColorTarget) => void
   extract: () => void
   full?: boolean
 } & LibraryProps) {
-  const [selected, setSelected] = useState('#775599'),
+  const [selected, setSelected] = useState('#000000'),
     [target, setTarget] = useState<ColorTarget>(defaultColorTarget),
     [name, setName] = useState(''),
     [colors, setColors] = useState<string[]>([]),
-    [from, setFrom] = useState('Default'),
     [more, expand] = useState(full)
   const list = [
     ...palettes,
     ...lib.assets
       .filter((a) => a.kind === 'palette')
-      .map((a) => ({ name: a.name, colors: a.colors! })),
+      .map((a) => ({ name: a.name, colors: a.colors!, saved: true })),
   ]
-  const [collection, select] = useState('Sakura')
-  const active = list.find((p) => p.name === collection) ?? list[0]
+  const [collection, select] = useState('Basic')
+  const paletteKey = (p: (typeof list)[number]) =>
+    'saved' in p ? 'saved:' + p.name : p.name
+  const active = list.find((p) => paletteKey(p) === collection) ?? list[0]
   let c: string | undefined
   try {
     c = hex(selected)
@@ -84,12 +88,17 @@ export function Colors({
           <button
             className="swatch"
             key={s + i}
-            title={'Apply ' + s}
-            aria-label={'Apply ' + s}
+            title={basicColors[s] ? basicColors[s] + ' (' + s + ')' : s}
+            aria-pressed={c === s}
+            aria-label={
+              'Apply ' + (basicColors[s] ? basicColors[s] + ' ' : '') + s
+            }
             onClick={() => use(s)}
             style={{ background: s }}
           >
-            {c === s && <Check size={17} />}
+            {c === s && (
+              <Check size={17} color={contrast(s) < 4.5 ? '#17151b' : '#fff'} />
+            )}
           </button>
         ))}
       </div>
@@ -128,7 +137,7 @@ export function Colors({
         <input
           type="color"
           aria-label="Pick a color"
-          value={c ?? '#775599'}
+          value={c ?? '#000000'}
           onChange={(e) => use(e.target.value)}
         />
         <input
@@ -186,7 +195,9 @@ export function Colors({
         Palette
         <select value={collection} onChange={(e) => select(e.target.value)}>
           {list.map((p, i) => (
-            <option key={p.name + i}>{p.name}</option>
+            <option key={p.name + i} value={paletteKey(p)}>
+              {p.name}
+            </option>
           ))}
         </select>
       </label>
@@ -208,39 +219,10 @@ export function Colors({
         </>
       )}
       <button className="text-btn" onClick={() => expand(!more)}>
-        {more ? 'Hide' : 'More'} color tools
+        {more ? 'Hide palette builder' : 'Build a palette'}
       </button>
       {more && (
         <div className="advanced-controls">
-          <h3>Replace a color</h3>
-          <div className="buttons">
-            <select
-              aria-label="Color to replace"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-            >
-              {[
-                ...new Set([
-                  'Default',
-                  ...editor.selected().map((r) => r.color ?? 'Default'),
-                ]),
-              ].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-            <button
-              className="secondary"
-              disabled={!c}
-              onClick={() => {
-                editor.recolor(from === 'Default' ? null : from, c!)
-                notice('Color replaced in caption selection.')
-              }}
-            >
-              <PaintBucket size={15} />
-              Replace
-            </button>
-          </div>
-          <h3>Build a palette</h3>
           <div className="buttons">
             <input
               aria-label="Palette name"
@@ -429,10 +411,10 @@ export function Frames({
                   notice('Frame applied.')
                 }}
               >
-                <strong>
-                  {f.left}
-                  {sample.slice(0, 12)}
-                  {f.right}
+                <strong aria-hidden="true">
+                  <span>{f.left}</span>
+                  <span>{sample}</span>
+                  <span>{f.right}</span>
                 </strong>
                 <small>
                   {f.name} · +

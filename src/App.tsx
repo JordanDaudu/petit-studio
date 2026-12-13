@@ -1,5 +1,10 @@
 import { QuickSymbols } from './components/QuickSymbols'
-import { defaultColorTarget, type ColorTarget } from './core/color-target'
+import {
+  defaultColorTarget,
+  gradientTargets,
+  type GradientTarget,
+  type ColorTarget,
+} from './core/color-target'
 import { useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
@@ -129,6 +134,9 @@ type Modal =
 export default function App() {
   const [start] = useState(boot),
     [doc, setDoc] = useState<Caption>(start.design.doc),
+    [gradientTarget, setGradientTarget] = useState<GradientTarget>(
+      gradientTargets[0],
+    ),
     [gradient, setGradient] = useState<Gradient>(start.design.gradient),
     [name, setName] = useState(start.design.name),
     [id, setId] = useState<string | null>(start.id)
@@ -377,9 +385,16 @@ export default function App() {
     tell('Symbol inserted.')
   }
   function applyGradient(fit = false) {
-    const text = plain(editor.selected())
+    const range = editor.gradientRange(gradientTarget)
+    const text = plain(editor.selected(range))
     if (!text) {
-      tell('Write a caption before applying a gradient.')
+      tell(
+        gradientTarget === 'Selection only'
+          ? 'Select text to apply the gradient.'
+          : gradientTarget === 'Word or selection'
+            ? 'Click a word or select text to apply the gradient.'
+            : 'Write a caption before applying a gradient.',
+      )
       return
     }
     let g = gradient
@@ -391,7 +406,8 @@ export default function App() {
       let steps = g.steps
       while (
         steps >= 2 &&
-        !budget(editor.previewSelection(paint(text, { ...g, steps }))).valid
+        !budget(editor.previewSelection(paint(text, { ...g, steps }), range))
+          .valid
       )
         steps--
       if (steps < 2) {
@@ -403,7 +419,7 @@ export default function App() {
       g = { ...g, steps }
       setGradient(g)
     }
-    editor.gradient(g)
+    editor.applyGradient(range, paint(text, g))
     resetRaw()
     tell('Gradient applied.')
   }
@@ -533,6 +549,8 @@ export default function App() {
     <GradientPanel
       value={gradient}
       set={setGradient}
+      target={gradientTarget}
+      setTarget={setGradientTarget}
       apply={applyGradient}
       {...lp}
     />
@@ -550,7 +568,6 @@ export default function App() {
       return (
         <Colors
           {...lp}
-          editor={editor}
           apply={applyColor}
           extract={() => setModal('extract')}
         />
@@ -952,7 +969,6 @@ export default function App() {
               <Colors
                 {...lp}
                 full
-                editor={editor}
                 apply={applyColor}
                 extract={() => setModal('extract')}
               />
@@ -962,6 +978,8 @@ export default function App() {
                 {...lp}
                 value={gradient}
                 set={setGradient}
+                target={gradientTarget}
+                setTarget={setGradientTarget}
                 apply={applyGradient}
                 large
               />
