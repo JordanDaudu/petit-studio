@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Multi-character symbols, including Quiet smile and Heart eyes, now fit on one line beside their labels and in the compact picker.
+
 ## 1.5.0
 
 - Frame previews keep both decorations visible around a shortened sample when space is tight. Applying a frame uses the full text.

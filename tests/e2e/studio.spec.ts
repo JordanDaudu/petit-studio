@@ -595,3 +595,55 @@ test('basic palette, scoped gradients and long frame samples', async ({
   await page.locator('.frame-item').first().getByRole('button').first().click()
   await expect(editor).toContainText(longWord)
 })
+
+test('multi-character symbols fit beside labels and insert intact from both pickers', async ({
+  page,
+}) => {
+  await nav(page, 'Symbols')
+  await page.getByLabel('Only tested symbols').uncheck()
+  for (const width of [1440, 700, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 })
+    const overflow = await page.locator('.symbol-item').evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const glyph = card.querySelector('strong')!
+        const range = document.createRange()
+        range.selectNodeContents(glyph)
+        const rects = range.getClientRects()
+        const text = range.getBoundingClientRect()
+        const name = card.querySelector('b')!.getBoundingClientRect()
+        const actions = card.querySelector('.buttons')!.getBoundingClientRect()
+        return rects.length &&
+          text.height <= glyph.getBoundingClientRect().height + 1 &&
+          text.left >= card.getBoundingClientRect().left &&
+          text.right <= name.left &&
+          name.right <= actions.left &&
+          actions.right <= card.getBoundingClientRect().right + 1
+          ? []
+          : [glyph.textContent]
+      }),
+    )
+    expect(overflow).toEqual([])
+  }
+  const faces = [
+    ['Quiet smile', '(•‿•)'],
+    ['Heart eyes', '(｡♥‿♥｡)'],
+  ]
+  for (const [name] of faces) await button(page, 'Insert ' + name).click()
+  // The compact picker includes recently inserted symbols.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await nav(page, 'Editor')
+  await expect(textbox(page)).toContainText('(•‿•)(｡♥‿♥｡)')
+  await page.setViewportSize({ width: 320, height: 850 })
+  for (const [name, value] of faces) {
+    await button(page, 'Symbols').click()
+    const choice = page
+      .getByRole('region', { name: 'Quick symbols' })
+      .getByRole('button', { name: 'Insert ' + name })
+    expect(
+      await choice.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true)
+    await choice.click()
+    await expect(textbox(page)).toContainText(value)
+  }
+  await expect(textbox(page)).toContainText('(•‿•)(｡♥‿♥｡)(•‿•)(｡♥‿♥｡)')
+})

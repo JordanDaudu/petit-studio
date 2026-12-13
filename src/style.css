@@ -1428,6 +1428,11 @@ dialog .extractor > * + * {
   color: var(--accent);
   border-radius: 6px;
 }
+.quick-grid .symbol-sequence {
+  grid-column: span 2;
+  font-size: 16px;
+  white-space: nowrap;
+}
 .quick-grid button:hover,
 .quick-grid button:focus-visible {
   background: var(--tint);
@@ -1577,7 +1582,7 @@ dialog .extractor > * + * {
   }
 }
 .symbol-grid {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 6px;
   max-height: 65vh;
 }
@@ -1590,7 +1595,7 @@ dialog .extractor > * + * {
 }
 .symbol-item .symbol-main {
   display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: minmax(32px, max-content) minmax(0, 1fr);
   column-gap: 6px;
   align-items: center;
   text-align: left;
@@ -1598,8 +1603,16 @@ dialog .extractor > * + * {
 }
 .symbol-main strong {
   grid-row: span 2;
+  white-space: nowrap;
   text-align: center;
   font-size: 23px;
+}
+.symbol-item .symbol-sequence {
+  font-size: 17px;
+}
+.symbol-main b,
+.symbol-main small {
+  overflow-wrap: anywhere;
 }
 .symbol-main b {
   font-size: 13px;

@@ -313,7 +313,13 @@ export function Symbols({
               aria-label={'Insert ' + s.name}
               onClick={() => insert(s.value)}
             >
-              <strong>{s.value}</strong>
+              <strong
+                className={
+                  Array.from(s.value).length > 1 ? 'symbol-sequence' : undefined
+                }
+              >
+                {s.value}
+              </strong>
               <b>{s.name}</b>
               <small>
                 {s.value.length} units · {s.status}

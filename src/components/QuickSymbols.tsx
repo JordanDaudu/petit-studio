@@ -102,6 +102,9 @@ export function QuickSymbols({
             {picks.map((s) => (
               <button
                 key={s.value}
+                className={
+                  Array.from(s.value).length > 1 ? 'symbol-sequence' : undefined
+                }
                 title={s.name}
                 aria-label={'Insert ' + s.name}
                 onClick={() => {
