@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- Gradient favorites sit on the color swatch so preset names have their own space. Long asset names and template fields wrap inside their cards and dialogs. The header, styling tabs and gradient actions adapt to narrow phones.
+
 ## 1.5.1
 
 - Multi-character symbols, including Quiet smile and Heart eyes, now fit on one line beside their labels and in the compact picker.

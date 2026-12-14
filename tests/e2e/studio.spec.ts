@@ -647,3 +647,48 @@ test('multi-character symbols fit beside labels and insert intact from both pick
   }
   await expect(textbox(page)).toContainText('(•‿•)(｡♥‿♥｡)(•‿•)(｡♥‿♥｡)')
 })
+
+test('narrow palette cards and custom template fields contain long text', async ({
+  page,
+}) => {
+  const name = 'Starry'.repeat(15)
+  await nav(page, 'Palettes')
+  await page.getByLabel('Gradient name').fill(name)
+  await button(page, 'Save gradient').click()
+  await expect(button(page, name)).toBeVisible()
+  for (const width of [280, 320, 390, 701, 851]) {
+    await page.setViewportSize({ width, height: 850 })
+    const cards = page.locator('.gradient-tile:visible')
+    expect(
+      await cards.evaluateAll((items) =>
+        items.every((card) => {
+          const label = card.querySelector('.preset > span:last-child')!
+          const heart = card.querySelector('.favorite')!
+          return (
+            label.scrollWidth <= label.clientWidth + 1 &&
+            heart.getBoundingClientRect().bottom <=
+              label.getBoundingClientRect().top
+          )
+        }),
+      ),
+    ).toBe(true)
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true)
+  }
+  await page.goto('./#/templates')
+  await page.setViewportSize({ width: 320, height: 850 })
+  await page
+    .locator('.template-item')
+    .first()
+    .getByRole('button', { name: 'Customize' })
+    .click()
+  const modal = dialog(page)
+  await modal.locator('textarea').fill('{' + name + '}')
+  await expect(modal.getByRole('textbox', { name, exact: true })).toBeVisible()
+  expect(
+    await modal.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  ).toBe(true)
+})

@@ -512,6 +512,10 @@ aside,
 .raw-area {
   padding: 0 var(--space);
 }
+.raw-area code,
+.raw-area [role='alert'] {
+  overflow-wrap: anywhere;
+}
 .raw-area textarea {
   font-family: ui-monospace, monospace;
   min-height: 100px;
@@ -557,6 +561,15 @@ aside,
     white-space: nowrap;
   }
 }
+@container toolbox (max-width: 270px) {
+  .tool-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tool-tabs button {
+    flex-direction: row;
+    gap: 5px;
+  }
+}
 .gradient-panel,
 .asset-content {
   padding: 18px var(--space) 20px;
@@ -593,6 +606,7 @@ aside,
   font-size: 13px;
 }
 .preset > span:last-child {
+  overflow-wrap: anywhere;
   display: block;
   padding: 6px 9px;
 }
@@ -638,13 +652,14 @@ aside,
 }
 .gradient-tile .favorite {
   position: absolute;
-  right: 1px;
-  bottom: 0;
+  left: 4px;
+  top: 4px;
   background: var(--surface);
   min-width: 25px;
   min-height: 27px;
 }
 .gradient-actions {
+  flex-wrap: wrap;
   margin-top: 18px;
 }
 .advanced-controls {
@@ -974,6 +989,7 @@ textarea {
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
 .template-item h3 {
+  overflow-wrap: anywhere;
   margin: 5px 0 8px;
 }
 .template-quote,
@@ -994,6 +1010,7 @@ textarea {
   margin: 0;
 }
 .list-grid button {
+  overflow-wrap: anywhere;
   justify-content: flex-start;
 }
 .asset-content .buttons {
@@ -1017,6 +1034,7 @@ textarea {
   color: var(--accent);
 }
 dialog {
+  overflow-wrap: anywhere;
   width: min(530px, calc(100% - 28px));
   padding: 23px;
   color: var(--ink);
@@ -1342,6 +1360,10 @@ dialog .extractor > * + * {
   }
 }
 @media (max-width: 370px) {
+  .topinner {
+    padding-inline: 10px;
+    gap: 6px;
+  }
   .segmented button svg {
     display: none;
   }
@@ -1359,6 +1381,15 @@ dialog .extractor > * + * {
   }
   .extracted-row {
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 310px) {
+  .brand {
+    gap: 5px;
+    font-size: 20px;
+  }
+  .header-tools {
+    gap: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
